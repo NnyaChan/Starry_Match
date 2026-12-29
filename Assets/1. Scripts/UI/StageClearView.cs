@@ -4,7 +4,8 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-/// <summary>별자리를 완성하면 별 이미지를 서서히 보여준 뒤 점수창을 띄운다. 항상 켜져 있는 오브젝트에 붙인다.</summary>
+/// <summary>별자리를 완성하면 남은 시간 게이지를 비우고, 별 이미지를 서서히 보여준 뒤 점수창을 띄운다. 항상 켜져 있는 오브젝트에 ClearTimerView와 함께 붙인다.</summary>
+[RequireComponent(typeof(ClearTimerView))]
 public class StageClearView : MonoBehaviour
 {
     [SerializeField] private GameManager game;
@@ -15,7 +16,7 @@ public class StageClearView : MonoBehaviour
     [Tooltip("별 이미지를 표시할 Image. 스프라이트는 현재 별자리의 Complete Sprite로 바뀐다.")]
     [SerializeField] private Image starImage;
 
-    [Tooltip("별자리를 완성한 뒤 별 이미지가 나타나기 시작할 때까지의 시간(초). 마지막 매치 연출이 끝날 시간을 둔다.")]
+    [Tooltip("남은 패가 터지기 시작한 뒤 시간 게이지가 줄어들기까지의 시간(초). BoardView의 Burst Duration보다 길게 둔다. 별 이미지는 게이지가 다 줄어든 뒤에 나타난다.")]
     [Min(0f)]
     [SerializeField] private float startDelay = 1f;
 
@@ -53,10 +54,16 @@ public class StageClearView : MonoBehaviour
     [FormerlySerializedAs("totalScoreText")]
     [SerializeField] private TMP_Text stageScoreText;
 
+    private ClearTimerView clearTimer;
     private Sequence sequence;
 
     // 점수창에서 이번에 완성한 별자리가 선명해지는 연출
     private Tween stageStarTween;
+
+    private void Awake()
+    {
+        clearTimer = GetComponent<ClearTimerView>();
+    }
 
     private void OnEnable()
     {
@@ -75,18 +82,25 @@ public class StageClearView : MonoBehaviour
     {
         Hide();
 
+        // 엔딩에서는 비운 게이지를 그대로 두고, 새로 시작할 때만 다시 채운다.
+        if (state != GameState.Ending)
+        {
+            clearTimer.ResetDrain();
+        }
+
         if (state == GameState.BoardClear)
         {
             Play();
         }
     }
 
-    // 별 이미지가 등록되지 않은 별자리는 별 연출을 건너뛰고 점수창만 띄운다.
+    // 별 이미지가 등록되지 않은 별자리는 별 연출을 건너뛰고 게이지가 줄어든 뒤 바로 점수창을 띄운다.
     private void Play()
     {
         sequence = DOTween.Sequence()
             .SetLink(gameObject)
-            .AppendInterval(startDelay);
+            .AppendInterval(startDelay)
+            .Append(clearTimer.CreateDrainTween());
 
         if (stage.TryGetCurrent(out ConstellationData constellation) && constellation.CompleteSprite != null)
         {
