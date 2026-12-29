@@ -29,6 +29,12 @@ public class PanelCloudManager : MonoBehaviour
         tray.Matched -= HandleMatched;
     }
 
+    /// <summary>지정한 패에 구름을 붙인다. 튜토리얼에서 사용한다.</summary>
+    public void AddCloud(Panel panel)
+    {
+        panel.SetObstacle(ObstacleType.Cloud);
+    }
+
     // 스테이지를 시작하거나 재시작하면 보드가 새로 만들어지므로 턴 수도 함께 초기화한다.
     private void HandleBuilt()
     {

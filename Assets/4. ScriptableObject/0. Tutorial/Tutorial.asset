@@ -1,0 +1,439 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b31f76c8a1cb7dd4db07011da6aaa4e4, type: 3}
+  m_Name: Tutorial
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialSO
+  constellation:
+    constellationName: 
+    boardConfig: {fileID: 11400000, guid: 2c433aab77111a24183fbfe5452f2a68, type: 2}
+    parts:
+    - partName: 
+      panel: {fileID: 11400000, guid: 3ebd6b49d3b666b40a979316a1aec385, type: 2}
+      requiredMatchCount: 1
+      inactiveSprite: {fileID: 21300000, guid: 60b1469ad2c8a1a46911f4641e408894, type: 3}
+      activeSprite: {fileID: 21300000, guid: e7ac592c816831c41bbff197a20b76f4, type: 3}
+    - partName: 
+      panel: {fileID: 11400000, guid: 4de7caba60e8e5f46b9dca05234ef59d, type: 2}
+      requiredMatchCount: 1
+      inactiveSprite: {fileID: 21300000, guid: ace6a1dfc69c8f447a495a50a3d551b6, type: 3}
+      activeSprite: {fileID: 21300000, guid: 69be57aa86be4ad4c9df36da8493622d, type: 3}
+    - partName: 
+      panel: {fileID: 11400000, guid: 998790560b40e2c4ab570a872cd55924, type: 2}
+      requiredMatchCount: 1
+      inactiveSprite: {fileID: 21300000, guid: 56e43d9f1c3fcd54ea1d3731382bdb39, type: 3}
+      activeSprite: {fileID: 21300000, guid: 995baa7c796a2ad4eb745281d3f6d1e7, type: 3}
+    completeSprite: {fileID: 0}
+    clearDialogueStartCode: 0
+    clearDialogueEndCode: 0
+  panelNames:
+  - label: "\uBCC4"
+    panel: {fileID: 11400000, guid: 6d40e4a81b322804f9e40824ef7e1839, type: 2}
+  - label: "\uB2EC"
+    panel: {fileID: 11400000, guid: c597af7de77561e40b2eb61a8ff17a52, type: 2}
+  - label: "\uD574"
+    panel: {fileID: 11400000, guid: 108509836cb59cc4580c6468d808f903, type: 2}
+  - label: "\uD589\uC131"
+    panel: {fileID: 11400000, guid: f563f9963184cad4193c5e21c433f235, type: 2}
+  - label: "\uAF43"
+    panel: {fileID: 11400000, guid: 71756437b999acb48979231a1cb80c44, type: 2}
+  - label: "\uBFD4"
+    panel: {fileID: 11400000, guid: 3ebd6b49d3b666b40a979316a1aec385, type: 2}
+  - label: "\uC5BC\uAD74"
+    panel: {fileID: 11400000, guid: 4de7caba60e8e5f46b9dca05234ef59d, type: 2}
+  - label: "\uD138"
+    panel: {fileID: 11400000, guid: 998790560b40e2c4ab570a872cd55924, type: 2}
+  boards:
+  - upperLayer: "\uBCC4 \uB2EC \uD574\n\uD589\uC131 \uD138 \uD589\uC131\n\uD574 \uB2EC
+      \uBCC4"
+    lowerLayer: "\uBFD4 \uAF43 \uD574 \uC5BC\uAD74\n. . . .\n. \uD138 . .\n\uC5BC\uAD74
+      \uD574 \uAF43 \uBFD4"
+    iceCells: []
+    shuffledUpperLayer: 
+    shuffledLowerLayer: 
+  - upperLayer: "\uD574 \uD589\uC131 \uB2EC\n\uBCC4 \uAF43 \uD574\n\uB2EC \uAF43
+      \uD589\uC131"
+    lowerLayer: ". . . .\n. . . .\n. \uBCC4 . .\n. . . ."
+    iceCells:
+    - layer: 1
+      column: 2
+      row: 2
+    shuffledUpperLayer: "\uBCC4 \uB2EC \uD574\n\uD589\uC131 \uD589\uC131 \uAF43\n\uD574
+      \uB2EC \uBCC4"
+    shuffledLowerLayer: ". . . .\n. . . .\n. \uAF43 . .\n. . . ."
+  steps:
+  - stepName: "\uAE30\uBCF8 \uB9E4\uCE6D: \uCCAB \uBC88\uC9F8 \uD328"
+    boardNumber: 1
+    dialogueStartCode: 101
+    dialogueEndCode: 102
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 0
+      cell:
+        layer: 1
+        column: 3
+        row: 1
+  - stepName: "\uAE30\uBCF8 \uB9E4\uCE6D: \uAC19\uC740 \uBB38\uC591"
+    boardNumber: 0
+    dialogueStartCode: 103
+    dialogueEndCode: 103
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 0
+      cell:
+        layer: 1
+        column: 1
+        row: 3
+  - stepName: "\uAE30\uBCF8 \uB9E4\uCE6D: \uC131\uACF5"
+    boardNumber: 0
+    dialogueStartCode: 104
+    dialogueEndCode: 104
+    isComboStep: 0
+    cloudCells: []
+    actions: []
+  - stepName: "\uACE0\uB97C \uC218 \uC5C6\uB294 \uD328"
+    boardNumber: 0
+    dialogueStartCode: 201
+    dialogueEndCode: 202
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 1
+      cell:
+        layer: 0
+        column: 4
+        row: 4
+    - type: 1
+      cell:
+        layer: 1
+        column: 2
+        row: 2
+  - stepName: "\uACE0\uB97C \uC218 \uC788\uB294 \uD328"
+    boardNumber: 0
+    dialogueStartCode: 203
+    dialogueEndCode: 204
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 0
+      cell:
+        layer: 1
+        column: 1
+        row: 1
+  - stepName: "2\uCE35 \uAD6C\uC870"
+    boardNumber: 0
+    dialogueStartCode: 301
+    dialogueEndCode: 302
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 1
+      cell:
+        layer: 1
+        column: 3
+        row: 3
+  - stepName: "2\uCE35 \uAD6C\uC870: \uC704\uCE35 \uCE58\uC6B0\uAE30"
+    boardNumber: 0
+    dialogueStartCode: 303
+    dialogueEndCode: 303
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 0
+      cell:
+        layer: 1
+        column: 3
+        row: 3
+  - stepName: "2\uCE35 \uAD6C\uC870: \uC544\uB798\uCE35 \uACE0\uB974\uAE30"
+    boardNumber: 0
+    dialogueStartCode: 304
+    dialogueEndCode: 304
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 0
+      cell:
+        layer: 0
+        column: 1
+        row: 1
+    - type: 0
+      cell:
+        layer: 0
+        column: 4
+        row: 4
+  - stepName: "\uBCC4\uC790\uB9AC\uC640 \uC81C\uD55C \uC2DC\uAC04"
+    boardNumber: 0
+    dialogueStartCode: 351
+    dialogueEndCode: 399
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 3
+      cell:
+        layer: 0
+        column: 0
+        row: 0
+    - type: 4
+      cell:
+        layer: 0
+        column: 0
+        row: 0
+  - stepName: "\uD2B8\uB808\uC774"
+    boardNumber: 0
+    dialogueStartCode: 401
+    dialogueEndCode: 402
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 2
+      cell:
+        layer: 0
+        column: 0
+        row: 0
+  - stepName: "\uD2B8\uB808\uC774: \uC790\uB3D9 \uB9E4\uCE6D"
+    boardNumber: 0
+    dialogueStartCode: 403
+    dialogueEndCode: 403
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 0
+      cell:
+        layer: 1
+        column: 2
+        row: 1
+    - type: 0
+      cell:
+        layer: 1
+        column: 2
+        row: 3
+  - stepName: "\uD2B8\uB808\uC774: \uAC00\uB4DD \uCC38 \uC8FC\uC758"
+    boardNumber: 0
+    dialogueStartCode: 404
+    dialogueEndCode: 404
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 2
+      cell:
+        layer: 0
+        column: 0
+        row: 0
+  - stepName: "\uCF64\uBCF4: \uCCAB \uB9E4\uCE6D"
+    boardNumber: 0
+    dialogueStartCode: 0
+    dialogueEndCode: 0
+    isComboStep: 1
+    cloudCells: []
+    actions:
+    - type: 0
+      cell:
+        layer: 0
+        column: 2
+        row: 1
+    - type: 0
+      cell:
+        layer: 0
+        column: 3
+        row: 4
+  - stepName: "\uCF64\uBCF4: \uC18C\uAC1C"
+    boardNumber: 0
+    dialogueStartCode: 501
+    dialogueEndCode: 502
+    isComboStep: 1
+    cloudCells: []
+    actions:
+    - type: 5
+      cell:
+        layer: 0
+        column: 0
+        row: 0
+  - stepName: "\uCF64\uBCF4: \uC774\uC5B4 \uB9DE\uCD94\uAE30"
+    boardNumber: 0
+    dialogueStartCode: 503
+    dialogueEndCode: 503
+    isComboStep: 1
+    cloudCells: []
+    actions:
+    - type: 0
+      cell:
+        layer: 0
+        column: 3
+        row: 1
+    - type: 0
+      cell:
+        layer: 0
+        column: 2
+        row: 4
+    - type: 0
+      cell:
+        layer: 1
+        column: 1
+        row: 2
+    - type: 0
+      cell:
+        layer: 1
+        column: 3
+        row: 2
+  - stepName: "\uCF64\uBCF4: \uB9C8\uBB34\uB9AC"
+    boardNumber: 0
+    dialogueStartCode: 551
+    dialogueEndCode: 599
+    isComboStep: 1
+    cloudCells: []
+    actions:
+    - type: 5
+      cell:
+        layer: 0
+        column: 0
+        row: 0
+  - stepName: "\uB418\uB3CC\uB9AC\uAE30: \uD328 \uACE0\uB974\uAE30"
+    boardNumber: 2
+    dialogueStartCode: 0
+    dialogueEndCode: 0
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 0
+      cell:
+        layer: 1
+        column: 1
+        row: 1
+  - stepName: "\uB418\uB3CC\uB9AC\uAE30"
+    boardNumber: 0
+    dialogueStartCode: 601
+    dialogueEndCode: 699
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 6
+      cell:
+        layer: 0
+        column: 0
+        row: 0
+  - stepName: "\uD328 \uC11E\uAE30"
+    boardNumber: 0
+    dialogueStartCode: 701
+    dialogueEndCode: 703
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 7
+      cell:
+        layer: 0
+        column: 0
+        row: 0
+  - stepName: "\uD328 \uC11E\uAE30: \uC644\uB8CC"
+    boardNumber: 0
+    dialogueStartCode: 704
+    dialogueEndCode: 704
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 0
+      cell:
+        layer: 1
+        column: 1
+        row: 1
+    - type: 0
+      cell:
+        layer: 1
+        column: 3
+        row: 3
+  - stepName: "\uAD6C\uB984"
+    boardNumber: 0
+    dialogueStartCode: 801
+    dialogueEndCode: 803
+    isComboStep: 0
+    cloudCells:
+    - layer: 1
+      column: 3
+      row: 1
+    actions:
+    - type: 0
+      cell:
+        layer: 1
+        column: 3
+        row: 1
+  - stepName: "\uAD6C\uB984: \uC81C\uAC70"
+    boardNumber: 0
+    dialogueStartCode: 804
+    dialogueEndCode: 804
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 0
+      cell:
+        layer: 1
+        column: 1
+        row: 3
+  - stepName: "\uC5BC\uC74C"
+    boardNumber: 0
+    dialogueStartCode: 901
+    dialogueEndCode: 902
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 1
+      cell:
+        layer: 1
+        column: 2
+        row: 2
+  - stepName: "\uC5BC\uC74C: \uC8FC\uBCC0 \uD328 \uCE58\uC6B0\uAE30"
+    boardNumber: 0
+    dialogueStartCode: 903
+    dialogueEndCode: 904
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 0
+      cell:
+        layer: 1
+        column: 2
+        row: 1
+    - type: 0
+      cell:
+        layer: 1
+        column: 2
+        row: 3
+  - stepName: "\uC5BC\uC74C: \uB9C8\uC9C0\uB9C9 \uBC29\uD5A5"
+    boardNumber: 0
+    dialogueStartCode: 905
+    dialogueEndCode: 906
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 0
+      cell:
+        layer: 1
+        column: 1
+        row: 2
+  - stepName: "\uC5BC\uC74C: \uD574\uC81C"
+    boardNumber: 0
+    dialogueStartCode: 907
+    dialogueEndCode: 907
+    isComboStep: 0
+    cloudCells: []
+    actions:
+    - type: 0
+      cell:
+        layer: 1
+        column: 2
+        row: 2
+  - stepName: "\uB9C8\uBB34\uB9AC"
+    boardNumber: 0
+    dialogueStartCode: 951
+    dialogueEndCode: 999
+    isComboStep: 0
+    cloudCells: []
+    actions: []

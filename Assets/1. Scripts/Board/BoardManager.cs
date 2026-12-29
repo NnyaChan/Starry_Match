@@ -38,6 +38,12 @@ public class BoardManager : MonoBehaviour
         set => isInputAllowed = value;
     }
 
+    /// <summary>고를 수 있는 패를 제한하는 조건. null이면 제한하지 않는다. 튜토리얼에서 사용한다.</summary>
+    public Predicate<Panel> SelectionFilter { get; set; }
+
+    /// <summary>패 섞기의 결과로 쓸 배치. null이면 무작위로 섞는다. 튜토리얼에서 사용한다.</summary>
+    public IReadOnlyDictionary<BoardSlot, PanelSO> FixedShuffleResult { get; set; }
+
     /// <summary>새 보드의 패가 모두 생성되면 발생한다. 나타나는 연출은 BoardView가 맡는다.</summary>
     public event Action Built;
 
@@ -68,10 +74,7 @@ public class BoardManager : MonoBehaviour
             return false;
         }
 
-        CurrentConfig = config;
         List<BoardSlot> slots = BoardLayoutGenerator.CreateSlots(config);
-        initialSlots.Clear();
-        initialSlots.UnionWith(slots);
 
         // 맞출 수 있는 짝에서 얼음 패를 빼야 하므로, 종류를 섞기 전에 얼음 자리를 먼저 정한다.
         HashSet<BoardSlot> iceSlots = IceRule.PickIceSlots(slots, config.IceCount);
@@ -84,6 +87,26 @@ public class BoardManager : MonoBehaviour
         {
             Debug.LogWarning($"[보드] {config.name}: 선택 가능한 짝을 만들 수 없는 구성입니다.", config);
         }
+
+        CreatePanels(config, slots, panelTypes, iceSlots);
+        return true;
+    }
+
+    /// <summary>기존 보드를 지우고 정해진 배치로 새 보드를 생성한다. 무작위 요소가 없으며, 튜토리얼에서 사용한다.</summary>
+    public void BuildFixedBoard(
+        BoardConfigSO config, IReadOnlyDictionary<BoardSlot, PanelSO> layout, HashSet<BoardSlot> iceSlots)
+    {
+        ClearBoard();
+        CreatePanels(config, new List<BoardSlot>(layout.Keys), new List<PanelSO>(layout.Values), iceSlots);
+    }
+
+    // panelTypes[i]를 slots[i]에 놓는다.
+    private void CreatePanels(
+        BoardConfigSO config, List<BoardSlot> slots, List<PanelSO> panelTypes, HashSet<BoardSlot> iceSlots)
+    {
+        CurrentConfig = config;
+        initialSlots.Clear();
+        initialSlots.UnionWith(slots);
 
         for (int i = 0; i < slots.Count; i++)
         {
@@ -101,8 +124,7 @@ public class BoardManager : MonoBehaviour
 
         RefreshSelectable();
         Built?.Invoke();
-        Debug.Log($"[보드] {config.name} 생성 완료: {config.LayerCount}층, 총 {config.TotalPanelCount}장");
-        return true;
+        Debug.Log($"[보드] {config.name} 생성 완료: {config.LayerCount}층, 총 {slots.Count}장");
     }
 
     /// <summary>
@@ -115,6 +137,13 @@ public class BoardManager : MonoBehaviour
         if (panels.Count == 0)
         {
             return false;
+        }
+
+        if (FixedShuffleResult != null)
+        {
+            ApplyFixedShuffle();
+            Shuffled?.Invoke();
+            return true;
         }
 
         List<BoardSlot> slots = panels.ConvertAll(panel => panel.Slot);
@@ -140,6 +169,18 @@ public class BoardManager : MonoBehaviour
 
         Shuffled?.Invoke();
         return true;
+    }
+
+    // 결과에 없는 자리의 패는 그대로 둔다.
+    private void ApplyFixedShuffle()
+    {
+        foreach (Panel panel in panels)
+        {
+            if (FixedShuffleResult.TryGetValue(panel.Slot, out PanelSO data))
+            {
+                panel.SetData(data);
+            }
+        }
     }
 
     /// <summary>
@@ -179,6 +220,11 @@ public class BoardManager : MonoBehaviour
     private void HandlePanelClicked(Panel panel)
     {
         if (!IsInputEnabled || !panel.IsSelectable)
+        {
+            return;
+        }
+
+        if (SelectionFilter != null && !SelectionFilter(panel))
         {
             return;
         }

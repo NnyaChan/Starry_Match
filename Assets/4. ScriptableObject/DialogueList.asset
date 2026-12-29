@@ -1,0 +1,277 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 458e6a082cc46084da8c391dcfbc2d20, type: 3}
+  m_Name: DialogueList
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
+  lines:
+  - code: 101
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uC548\uB155! \uB098\uB294 \uC591 \uC694\uC815 \uC544\uB9AC\uC57C! \uC55E\uC73C\uB85C\n\uB098\uC640
+      \uD568\uAED8 \uBCC4\uC790\uB9AC\uB97C \uC644\uC131\uD574 \uBCF4\uC790!"
+    guideSprite: {fileID: 0}
+  - code: 102
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uBC18\uC9DD\uC774\uB294 \uD328\uAC00 \uBCF4\uC774\uC9C0?\n\uBA3C\uC800
+      \uD328 \uD558\uB098\uB97C \uC120\uD0DD\uD574 \uBD10!"
+    guideSprite: {fileID: 0}
+  - code: 103
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uC798\uD588\uC5B4! \uC774\uC81C \uBC29\uAE08 \uC120\uD0DD\uD55C \uD328\uC640\n\uB611\uAC19\uC740
+      \uBB38\uC591\uC744 \uCC3E\uC544\uBD10!"
+    guideSprite: {fileID: 0}
+  - code: 104
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uC815\uB2F5\uC774\uC57C! \uAC19\uC740 \uBB38\uC591\uC758\n\uD328 2\uAC1C\uB97C
+      \uB9DE\uCD94\uBA74 \uC774\uB807\uAC8C \uC0AC\uB77C\uC838!"
+    guideSprite: {fileID: 0}
+  - code: 201
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uBAA8\uB4E0 \uD328\uB97C \uB9C8\uC74C\uB300\uB85C\n\uACE0\uB97C \uC218
+      \uC788\uB294 \uAC74 \uC544\uB2C8\uC57C!"
+    guideSprite: {fileID: 0}
+  - code: 202
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uB2E4\uB978 \uD328\uC5D0 \uAC00\uB824\uC838 \uC788\uAC70\uB098, \uB124
+      \uBC29\uD5A5\uC774\n\uBAA8\uB450 \uB9C9\uD600 \uC788\uB2E4\uBA74 \uC120\uD0DD\uD560
+      \uC218 \uC5C6\uC5B4."
+    guideSprite: {fileID: 0}
+  - code: 203
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uAC00\uC6B4\uB370\uC5D0 \uC788\uB294 \uD328\uB294 \uC120\uD0DD\uD560
+      \uC218 \uC5C6\uC9C0\uB9CC,\n\uC774 \uD328\uB294 \uC120\uD0DD\uD560 \uC218 \uC788\uC5B4!"
+    guideSprite: {fileID: 0}
+  - code: 204
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uBC1D\uAC8C \uD45C\uC2DC\uB41C \uD328\uB97C \uC120\uD0DD\uD574 \uBD10!"
+    guideSprite: {fileID: 0}
+  - code: 301
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uC6B0\uB9AC \uBCF4\uB4DC\uB294 \uC704\uCE35\uACFC \uC544\uB798\uCE35,\n\uB450
+      \uAC1C\uC758 \uCE35\uC73C\uB85C \uC774\uB8E8\uC5B4\uC838 \uC788\uC5B4!"
+    guideSprite: {fileID: 0}
+  - code: 302
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uC704\uCE35 \uD328\uAC00 \uC544\uB798\uCE35 \uD328\uB97C \uAC00\uB9AC\uACE0
+      \uC788\uC73C\uBA74\n\uC544\uB798\uCABD \uD328\uB294 \uC120\uD0DD\uD560 \uC218
+      \uC5C6\uC5B4."
+    guideSprite: {fileID: 0}
+  - code: 303
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uC704\uCE35 \uD328\uB97C \uBA3C\uC800 \uC5C6\uC560\uC11C\n\uC544\uB798\uCABD
+      \uACF5\uAC04\uC744 \uC5F4\uC5B4\uBCF4\uC790!"
+    guideSprite: {fileID: 0}
+  - code: 304
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uC88B\uC544! \uC704\uCE35 \uD328\uAC00 \uC0AC\uB77C\uC9C0\uBA74\uC11C\n\uC544\uB798\uCABD
+      \uD328\uAC00 \uB4DC\uB7EC\uB0AC\uC5B4!"
+    guideSprite: {fileID: 0}
+  - code: 351
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uBA4B\uC838! \uBCC4\uC790\uB9AC\uC758 \uBFD4\uC774 \uBE5B\uB098\uAE30
+      \uC2DC\uC791\uD588\uC5B4! \uC81C\uD55C \uC2DC\uAC04 \uC548\uC5D0\n\uBAA8\uB4E0
+      \uBD80\uBD84\uC744 \uBC1D\uD788\uBA74 \uBCC4\uC790\uB9AC\uAC00 \uC644\uC131\uB3FC!"
+    guideSprite: {fileID: 0}
+  - code: 401
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uD328\uB97C \uC120\uD0DD\uD558\uBA74 \uC774\uACF3\uC5D0 \uBCF4\uAD00\uB3FC!\n\uC5EC\uAE30\uAC00
+      \uBC14\uB85C \uD2B8\uB808\uC774\uC57C."
+    guideSprite: {fileID: 0}
+  - code: 402
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uD2B8\uB808\uC774\uC5D0\uB294 \uCD5C\uB300 4\uAC1C\uC758 \uD328\uB97C\n\uBCF4\uAD00\uD560
+      \uC218 \uC788\uC5B4."
+    guideSprite: {fileID: 0}
+  - code: 403
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uAC19\uC740 \uBB38\uC591\uC758 \uD328 2\uAC1C\uAC00 \uBAA8\uC774\uBA74\n\uC790\uB3D9\uC73C\uB85C
+      \uC9DD\uC744 \uB9DE\uCDB0 \uC0AC\uB77C\uC838!"
+    guideSprite: {fileID: 0}
+  - code: 404
+    characterName: "\uC544\uB9AC"
+    expression: 2
+    text: "\uC870\uC2EC\uD574! \uD2B8\uB808\uC774\uAC00 \uAC00\uB4DD \uCC2C \uC0C1\uD0DC\uC5D0\uC11C\n\uC9DD\uC744
+      \uB9DE\uCD94\uC9C0 \uBABB\uD558\uBA74 \uAC8C\uC784 \uC624\uBC84\uAC00 \uB420
+      \uC218 \uC788\uC5B4."
+    guideSprite: {fileID: 0}
+  - code: 501
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uC5F0\uC18D\uC73C\uB85C \uD328\uB97C \uB9DE\uCD94\uBA74 \uCF64\uBCF4\uAC00
+      \uC313\uC5EC!"
+    guideSprite: {fileID: 0}
+  - code: 502
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uCF64\uBCF4\uAC00 \uB192\uC544\uC9C8\uC218\uB85D \uC810\uC218\uB3C4\n\uB354
+      \uB9CE\uC774 \uC5BB\uC744 \uC218 \uC788\uC5B4!"
+    guideSprite: {fileID: 0}
+  - code: 503
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "3\uCD08 \uC548\uC5D0 \uB2E4\uC74C \uC9DD\uC744 \uB9DE\uCD94\uBA74\n\uCF64\uBCF4\uB97C
+      \uACC4\uC18D \uC720\uC9C0\uD560 \uC218 \uC788\uC5B4!"
+    guideSprite: {fileID: 0}
+  - code: 551
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uB300\uB2E8\uD574! \uCF64\uBCF4\uB97C \uB192\uC774\uBA74 \uC810\uC218\uB3C4
+      \uC465\uC465 \uC62C\uB77C\uAC00!"
+    guideSprite: {fileID: 0}
+  - code: 601
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uC557! \uD328\uB97C \uC798\uBABB \uACE8\uB790\uC744 \uB54C\uB294 \uAC71\uC815\uD558\uC9C0
+      \uB9C8!\n\uB418\uB3CC\uB9AC\uAE30 \uAE30\uB2A5\uC744 \uC0AC\uC6A9\uD558\uBA74
+      \uB3FC!"
+    guideSprite: {fileID: 0}
+  - code: 602
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uC774 \uBC84\uD2BC\uC744 \uB204\uB974\uBA74 \uB9C8\uC9C0\uB9C9\uC5D0
+      \uC120\uD0DD\uD55C \uD328\uB97C\n\uB2E4\uC2DC \uB3CC\uB824\uB193\uC744 \uC218
+      \uC788\uC5B4!"
+    guideSprite: {fileID: 0}
+  - code: 603
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uD55C\uBC88 \uC9C1\uC811 \uC0AC\uC6A9\uD574 \uBCFC\uAE4C?"
+    guideSprite: {fileID: 0}
+  - code: 701
+    characterName: "\uC544\uB9AC"
+    expression: 2
+    text: "\uB354 \uC774\uC0C1 \uC9DD\uC744 \uCC3E\uAE30 \uC5B4\uB824\uC6B8 \uB54C\uB294\n\uC11E\uAE30
+      \uAE30\uB2A5\uC744 \uC0AC\uC6A9\uD574 \uBD10!"
+    guideSprite: {fileID: 0}
+  - code: 702
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uC11E\uAE30 \uBC84\uD2BC\uC744 \uB204\uB974\uBA74\n\uD328\uC758 \uBC30\uCE58\uAC00
+      \uC0C8\uB86D\uAC8C \uBC14\uB00C\uC5B4!"
+    guideSprite: {fileID: 0}
+  - code: 703
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uC9C1\uC811 \uD55C\uBC88 \uC11E\uC5B4 \uBCFC\uAE4C?"
+    guideSprite: {fileID: 0}
+  - code: 704
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uC88B\uC544! \uC0C8\uB85C\uC6B4 \uBC30\uCE58\uC5D0\uC11C\n\uB2E4\uC2DC
+      \uC9DD\uC744 \uCC3E\uC544\uBCF4\uC790!"
+    guideSprite: {fileID: 0}
+  - code: 801
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uC5B4? \uAD6C\uB984\uC774 \uD328\uB97C \uAC00\uB9AC\uACE0 \uC788\uC5B4!\n\uADF8\uB798\uB3C4
+      \uAC71\uC815\uD558\uC9C0 \uB9C8!"
+    guideSprite: {fileID: 0}
+  - code: 802
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uAD6C\uB984\uC5D0 \uAC00\uB824\uC838 \uC788\uC5B4\uB3C4\n\uC774 \uD328\uB294
+      \uC120\uD0DD\uD560 \uC218 \uC788\uC5B4!"
+    guideSprite: {fileID: 0}
+  - code: 803
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uC9C1\uC811 \uC120\uD0DD\uD574 \uBCF4\uBA74 \uAD6C\uB984\uC774 \uC0AC\uB77C\uC9C8
+      \uAC70\uC57C!"
+    guideSprite: {fileID: 0}
+  - code: 804
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uC6B0\uC640! \uAD6C\uB984\uC774 \uAC77\uD788\uBA74\uC11C \uD328\uAC00
+      \uB098\uD0C0\uB0AC\uC5B4!"
+    guideSprite: {fileID: 0}
+  - code: 901
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uC557! \uC774\uBC88\uC5D0\uB294 \uD328\uAC00 \uC5BC\uC74C\uC5D0 \uAC07\uD600\uBC84\uB838\uC5B4!"
+    guideSprite: {fileID: 0}
+  - code: 902
+    characterName: "\uC544\uB9AC"
+    expression: 2
+    text: "\uC5BC\uC74C\uC5D0 \uAC07\uD78C \uD328\uB294 \uBC14\uB85C \uC120\uD0DD\uD560
+      \uC218 \uC5C6\uC5B4."
+    guideSprite: {fileID: 0}
+  - code: 903
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uD558\uC9C0\uB9CC \uAC71\uC815 \uB9C8! \uC5BC\uC74C \uC8FC\uBCC0\uC758
+      \uB124 \uBC29\uD5A5 \uC911\n\uC138 \uBC29\uD5A5\uC758 \uD328\uB97C \uC81C\uAC70\uD558\uBA74
+      \uC5BC\uC74C\uC774 \uAE68\uC838!"
+    guideSprite: {fileID: 0}
+  - code: 904
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uC8FC\uBCC0 \uD328\uB97C \uD558\uB098\uC529 \uC5C6\uC560 \uBCF4\uC790!"
+    guideSprite: {fileID: 0}
+  - code: 905
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uC88B\uC544! \uC8FC\uBCC0 \uD328\uAC00 \uC0AC\uB77C\uC9C0\uBA74\uC11C\n\uC5BC\uC74C\uC5D0
+      \uAE08\uC774 \uAC00\uAE30 \uC2DC\uC791\uD588\uC5B4!"
+    guideSprite: {fileID: 0}
+  - code: 906
+    characterName: "\uC544\uB9AC"
+    expression: 0
+    text: "\uB9C8\uC9C0\uB9C9 \uD328\uAE4C\uC9C0 \uC81C\uAC70\uD558\uBA74 \uC5BC\uC74C\uC774
+      \uC644\uC804\uD788 \uAE68\uC838!"
+    guideSprite: {fileID: 0}
+  - code: 907
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uC131\uACF5\uC774\uC57C! \uC774\uC81C \uC5BC\uC74C\uC5D0\n\uAC07\uD600
+      \uC788\uB358 \uD328\uB3C4 \uC120\uD0DD\uD560 \uC218 \uC788\uC5B4!"
+    guideSprite: {fileID: 0}
+  - code: 951
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uC6B0\uC640! \uC774\uC81C \uBAA8\uB4E0 \uC900\uBE44\uAC00 \uB05D\uB0AC\uC5B4!\n\uB098\uC640
+      \uD568\uAED8 \uBCC4\uC790\uB9AC\uB97C \uC644\uC131\uD558\uB7EC \uAC00\uC790!"
+    guideSprite: {fileID: 0}
+  - code: 1001
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uC591\uC790\uB9AC \uBCF5\uC6D0\uC5D0 \uC131\uACF5\uD588\uC5B4! \uC815\uB9D0
+      \uBA4B\uC838!\n\uB2E4\uC74C \uBCC4\uC790\uB9AC\uB3C4 \uD568\uAED8 \uC644\uC131\uD574
+      \uBCF4\uC790!"
+    guideSprite: {fileID: 0}
+  - code: 2001
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uC0AC\uC218\uC790\uB9AC\uB3C4 \uC644\uC131\uD588\uC5B4!\n\uC810\uC810
+      \uB354 \uBA4B\uC9C4 \uBC24\uD558\uB298\uC774 \uB418\uC5B4\uAC00\uACE0 \uC788\uC5B4!"
+    guideSprite: {fileID: 0}
+  - code: 3001
+    characterName: "\uC544\uB9AC"
+    expression: 1
+    text: "\uC804\uAC08\uC790\uB9AC\uAE4C\uC9C0 \uC644\uC131\uD558\uB2E4\uB2C8! \uC815\uB9D0
+      \uB300\uB2E8\uD574!\n\uC6B0\uB9AC\uC758 \uBAA8\uD5D8\uC740 \uACC4\uC18D\uB420
+      \uAC70\uC57C!"
+    guideSprite: {fileID: 0}

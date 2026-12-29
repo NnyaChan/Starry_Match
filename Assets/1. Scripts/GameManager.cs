@@ -13,6 +13,9 @@ public class GameManager : MonoBehaviour
     [Tooltip("별자리의 진행 순서와 현재 스테이지를 관리한다.")]
     [SerializeField] private StageManager stage;
 
+    [Tooltip("시작할 때마다 첫 스테이지 전에 진행하는 튜토리얼. 비워 두면 바로 첫 스테이지를 시작한다.")]
+    [SerializeField] private TutorialManager tutorial;
+
     [Tooltip("트레이 또는 시간이 초과된 뒤 게임 오버 창이 뜨기까지의 시간(초). 실패 효과음의 길이에 맞춘다.")]
     [Min(0f)]
     [SerializeField] private float gameOverDelay = 1f;
@@ -38,6 +41,11 @@ public class GameManager : MonoBehaviour
         tray.Overflowed += FailStage;
         score.TimeExpired += FailStage;
         constellation.Completed += CompleteStage;
+
+        if (tutorial != null)
+        {
+            tutorial.Finished += FinishTutorial;
+        }
     }
 
     private void OnDisable()
@@ -46,6 +54,11 @@ public class GameManager : MonoBehaviour
         tray.Overflowed -= FailStage;
         score.TimeExpired -= FailStage;
         constellation.Completed -= CompleteStage;
+
+        if (tutorial != null)
+        {
+            tutorial.Finished -= FinishTutorial;
+        }
     }
 
     private void Start()
@@ -53,7 +66,7 @@ public class GameManager : MonoBehaviour
         ChangeState(GameState.Title);
     }
 
-    /// <summary>첫 스테이지부터 새 게임을 시작한다. 시작 버튼의 OnClick에 연결한다.</summary>
+    /// <summary>튜토리얼을 거쳐 첫 스테이지부터 새 게임을 시작한다. 시작 버튼의 OnClick에 연결한다.</summary>
     public void StartGame()
     {
         if (State != GameState.Title)
@@ -63,7 +76,15 @@ public class GameManager : MonoBehaviour
 
         stage.ResetToFirst();
         score.ResetScore();
-        BeginStage();
+
+        if (tutorial != null && tutorial.TryBegin())
+        {
+            ChangeState(GameState.Tutorial);
+        }
+        else
+        {
+            BeginStage();
+        }
     }
 
     /// <summary>현재 스테이지를 처음부터 다시 시작한다. 재시작 버튼의 OnClick에 연결한다.</summary>
@@ -92,6 +113,11 @@ public class GameManager : MonoBehaviour
         // 게임 오버나 클리어로 넘어가기를 기다리는 중이었다면 취소한다.
         StopAllCoroutines();
         isClearing = false;
+
+        if (tutorial != null)
+        {
+            tutorial.Cancel();
+        }
 
         tray.Clear();
         board.ClearBoard();
@@ -143,6 +169,13 @@ public class GameManager : MonoBehaviour
         ChangeState(GameState.BoardClear);
     }
 
+    // 튜토리얼에서 얻은 점수와 아이템 사용 기록은 버리고 첫 스테이지를 시작한다.
+    private void FinishTutorial()
+    {
+        score.ResetScore();
+        BeginStage();
+    }
+
     private void BeginStage()
     {
         if (TryBuildStage())
@@ -173,6 +206,12 @@ public class GameManager : MonoBehaviour
     // 입력을 바로 막고, 실패 효과음이 재생될 시간을 둔 뒤 게임 오버로 넘어간다.
     private void FailStage()
     {
+        // 튜토리얼에는 실패가 없다.
+        if (State == GameState.Tutorial)
+        {
+            return;
+        }
+
         board.IsInputEnabled = false;
         Failed?.Invoke();
         StartCoroutine(MoveToGameOver());
@@ -184,11 +223,11 @@ public class GameManager : MonoBehaviour
         ChangeState(GameState.GameOver);
     }
 
-    // 플레이 중에만 보드 입력을 허용한다. 경과 시간도 입력이 허용된 동안만 흐른다.
+    // 튜토리얼과 플레이 중에만 보드 입력을 허용한다. 경과 시간도 입력이 허용된 동안만 흐른다.
     private void ChangeState(GameState state)
     {
         State = state;
-        board.IsInputEnabled = state == GameState.Playing;
+        board.IsInputEnabled = state == GameState.Playing || state == GameState.Tutorial;
         Debug.Log($"[게임] 상태 변경: {state}");
         StateChanged?.Invoke(state);
     }

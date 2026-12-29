@@ -1,13 +1,91 @@
 fileFormatVersion: 2
-guid: 0d270f0ea609fed47a7a5754404b1d60
+guid: c35e5aa7e9fb53b4999eddb2b0f3cef2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2263584636950572207
-    second: UI_talk2_0
+      213: 8378318114593093722
+    second: Curser_0
   - first:
-      213: 1308455474252683446
-    second: UI_talk2_1
+      213: 8200910443211670930
+    second: Curser_1
+  - first:
+      213: 1849597937721291051
+    second: Curser_2
+  - first:
+      213: -8720095262644331292
+    second: Curser_3
+  - first:
+      213: -2150320263573405535
+    second: Curser_4
+  - first:
+      213: -5676204199663523930
+    second: Curser_5
+  - first:
+      213: 6923552964436023457
+    second: Curser_6
+  - first:
+      213: 5871981715765173001
+    second: Curser_7
+  - first:
+      213: 3105046308648007218
+    second: Curser_8
+  - first:
+      213: -513941814287577612
+    second: Curser_9
+  - first:
+      213: -7806410593868125962
+    second: Curser_10
+  - first:
+      213: -4205065153201797490
+    second: Curser_11
+  - first:
+      213: -4706103104642217517
+    second: Curser_12
+  - first:
+      213: -5311092760462195554
+    second: Curser_13
+  - first:
+      213: -8620982253028795179
+    second: Curser_14
+  - first:
+      213: 5136632994395460005
+    second: Curser_15
+  - first:
+      213: -3062848727085040591
+    second: Curser_16
+  - first:
+      213: 2918610492783417130
+    second: Curser_17
+  - first:
+      213: 1371923733422571661
+    second: Curser_18
+  - first:
+      213: -5823582328762984863
+    second: Curser_19
+  - first:
+      213: -2053216273676970637
+    second: Curser_20
+  - first:
+      213: 5845314337445681525
+    second: Curser_21
+  - first:
+      213: 3792553787225648427
+    second: Curser_22
+  - first:
+      213: -1964822406716644209
+    second: Curser_23
+  - first:
+      213: -4748642040967544884
+    second: Curser_24
+  - first:
+      213: -9210949741081549546
+    second: Curser_25
+  - first:
+      213: -8410576343449294056
+    second: Curser_26
+  - first:
+      213: -7234369599983877175
+    second: Curser_27
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -116,45 +194,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: UI_talk2_0
+      name: Curser_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1383
-        height: 431
+        x: 285
+        y: 347
+        width: 700
+        height: 700
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fac687cfb3ed96f10800000000000000
-      internalID: 2263584636950572207
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: UI_talk2_1
-      rect:
-        serializedVersion: 2
-        x: 1376
-        y: 107
-        width: 7
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6b81f334251982210800000000000000
-      internalID: 1308455474252683446
+      spriteID: 9ed47d67879771840acbeb0d44772798
+      internalID: 8378318114593093722
       vertices: []
       indices: 
       edges: []
@@ -163,7 +219,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -173,8 +229,34 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      UI_talk2_0: 2263584636950572207
-      UI_talk2_1: 1308455474252683446
+      Curser_0: 8378318114593093722
+      Curser_1: 8200910443211670930
+      Curser_10: -7806410593868125962
+      Curser_11: -4205065153201797490
+      Curser_12: -4706103104642217517
+      Curser_13: -5311092760462195554
+      Curser_14: -8620982253028795179
+      Curser_15: 5136632994395460005
+      Curser_16: -3062848727085040591
+      Curser_17: 2918610492783417130
+      Curser_18: 1371923733422571661
+      Curser_19: -5823582328762984863
+      Curser_2: 1849597937721291051
+      Curser_20: -2053216273676970637
+      Curser_21: 5845314337445681525
+      Curser_22: 3792553787225648427
+      Curser_23: -1964822406716644209
+      Curser_24: -4748642040967544884
+      Curser_25: -9210949741081549546
+      Curser_26: -8410576343449294056
+      Curser_27: -7234369599983877175
+      Curser_3: -8720095262644331292
+      Curser_4: -2150320263573405535
+      Curser_5: -5676204199663523930
+      Curser_6: 6923552964436023457
+      Curser_7: 5871981715765173001
+      Curser_8: 3105046308648007218
+      Curser_9: -513941814287577612
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

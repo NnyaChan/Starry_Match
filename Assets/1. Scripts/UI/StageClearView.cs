@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-/// <summary>별자리를 완성하면 남은 시간 게이지를 비우고, 별 이미지를 서서히 보여준 뒤 점수창을 띄운다. 항상 켜져 있는 오브젝트에 ClearTimerView와 함께 붙인다.</summary>
+/// <summary>별자리를 완성하면 남은 시간 게이지를 비우고, 별 이미지를 서서히 보여준다. 그다음 점수창을 띄우고 그 안에서 대사를 보여준다. 항상 켜져 있는 오브젝트에 ClearTimerView와 함께 붙인다.</summary>
 [RequireComponent(typeof(ClearTimerView))]
 public class StageClearView : MonoBehaviour
 {
@@ -32,6 +32,9 @@ public class StageClearView : MonoBehaviour
 
     [Header("점수창")]
     [SerializeField] private GameObject scoreWindow;
+
+    [Tooltip("점수창 안의 대화창. 튜토리얼의 대화창과 다른 것을 넣는다. 비워 두면 대사를 바꾸지 않는다. 대사 코드는 별자리 데이터에서 정한다.")]
+    [SerializeField] private DialogueView scoreDialogue;
 
     [Tooltip("점수창에 배치한 별자리 오브젝트 (Image 필요). 스테이지 진행 순서대로 넣는다. 이번에 완성한 별자리는 서서히 선명해지고, 아직 완성하지 않은 별자리는 흐리게 보인다.")]
     [SerializeField] private GameObject[] stageStars = new GameObject[0];
@@ -123,6 +126,16 @@ public class StageClearView : MonoBehaviour
         SetScoreText(stageScoreText, score.StageScore);
         ShowStageStars();
         scoreWindow.SetActive(true);
+        ShowDialogue();
+    }
+
+    // 마지막 대사를 누르면 다음 스테이지로 넘어간다. 표정을 재생할 수 있도록 점수창을 켠 뒤에 호출한다.
+    private void ShowDialogue()
+    {
+        if (scoreDialogue != null && stage.TryGetCurrent(out ConstellationData constellation))
+        {
+            scoreDialogue.PlayAndStay(constellation.ClearDialogueStartCode, constellation.ClearDialogueEndCode, game.GoToNextStage);
+        }
     }
 
     // 이전에 완성한 별자리는 선명하게, 아직 완성하지 않은 별자리는 흐리게 보여주고, 이번 별자리는 흐린 상태에서 선명해진다.
@@ -159,6 +172,12 @@ public class StageClearView : MonoBehaviour
         sequence = null;
         stageStarTween?.Kill();
         stageStarTween = null;
+
+        if (scoreDialogue != null)
+        {
+            scoreDialogue.Close();
+        }
+
         starImage.gameObject.SetActive(false);
         scoreWindow.SetActive(false);
     }

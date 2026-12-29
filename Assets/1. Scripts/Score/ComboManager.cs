@@ -25,6 +25,12 @@ public class ComboManager : MonoBehaviour
 
     public int Combo { get; private set; }
 
+    /// <summary>true이면 콤보 유지 시간이 흐르지 않는다. 튜토리얼에서 사용한다.</summary>
+    public bool IsTimerPaused { get; set; }
+
+    /// <summary>패 이동, 매치, 보드 생성 등의 연출이 재생 중인지 여부</summary>
+    public bool IsEffectPlaying => playingEffectCount > 0;
+
     /// <summary>매치로 콤보가 오르면 발생한다. (이번 매치를 포함한 콤보)</summary>
     public event Action<int> Increased;
 
@@ -83,7 +89,7 @@ public class ComboManager : MonoBehaviour
 
     private void Update()
     {
-        if (Combo == 0 || playingEffectCount > 0)
+        if (Combo == 0 || IsTimerPaused || IsEffectPlaying)
         {
             return;
         }

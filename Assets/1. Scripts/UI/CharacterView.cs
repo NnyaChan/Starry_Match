@@ -1,6 +1,9 @@
 using UnityEngine;
 
-/// <summary>별자리 파츠가 활성화될 때마다 캐릭터가 나타나 애니메이션을 1번 재생하고 사라진다. 씬에 배치한 캐릭터 오브젝트에 붙인다.</summary>
+/// <summary>
+/// 플레이 중에는 액자 속 상반신을 계속 보여주고, 별자리 파츠가 활성화될 때마다 상반신을 숨긴 채 내리치는 애니메이션을 1번 재생한다.
+/// 내리치는 캐릭터 오브젝트에 붙인다. 상반신의 눈 깜빡임은 상반신 오브젝트의 Animator가 맡는다.
+/// </summary>
 [RequireComponent(typeof(Animator), typeof(SpriteRenderer))]
 public class CharacterView : MonoBehaviour
 {
@@ -8,7 +11,11 @@ public class CharacterView : MonoBehaviour
     private const int CurrentStateHash = 0;
     private const int BaseLayer = 0;
 
+    [SerializeField] private GameManager game;
     [SerializeField] private ConstellationManager constellation;
+
+    [Tooltip("액자와 상반신을 묶은 부모 오브젝트. 플레이 중에만 켜지고, 내리치는 동안에는 꺼진다.")]
+    [SerializeField] private GameObject portrait;
 
     private Animator animator;
     private SpriteRenderer spriteRenderer;
@@ -31,11 +38,13 @@ public class CharacterView : MonoBehaviour
         SetPlaying(false);
         animator.speed = 0f;
         constellation.PartActivated += HandlePartActivated;
+        game.StateChanged += HandleStateChanged;
     }
 
     private void OnDisable()
     {
         constellation.PartActivated -= HandlePartActivated;
+        game.StateChanged -= HandleStateChanged;
     }
 
     // 애니메이터가 갱신된 뒤에 확인해야 이전 재생의 진행도를 읽지 않는다.
@@ -44,9 +53,19 @@ public class CharacterView : MonoBehaviour
     {
         if (isPlaying && animator.GetCurrentAnimatorStateInfo(BaseLayer).normalizedTime >= 1f)
         {
-            SetPlaying(false);
-            PlayFromStart(0f);
+            StopPlaying();
         }
+    }
+
+    // 별자리를 완성하면 마지막 애니메이션은 끝까지 재생하고, 홈으로 나가면 바로 멈춘다.
+    private void HandleStateChanged(GameState state)
+    {
+        if (isPlaying && state == GameState.Title)
+        {
+            StopPlaying();
+        }
+
+        UpdatePortrait();
     }
 
     // 재생 중에 다른 파츠가 활성화되면 처음부터 다시 재생한다.
@@ -65,6 +84,19 @@ public class CharacterView : MonoBehaviour
     {
         isPlaying = playing;
         spriteRenderer.enabled = playing;
+        UpdatePortrait();
+    }
+
+    private void StopPlaying()
+    {
+        SetPlaying(false);
+        PlayFromStart(0f);
+    }
+
+    // 튜토리얼에서는 대화창에 캐릭터가 나오므로 상반신을 보여주지 않는다.
+    private void UpdatePortrait()
+    {
+        portrait.SetActive(game.State == GameState.Playing && !isPlaying);
     }
 
     // 속도가 0이면 첫 장면에서 멈춘다.

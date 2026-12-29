@@ -29,6 +29,9 @@ public class ScoreManager : MonoBehaviour
     /// <summary>현재 스테이지의 경과 시간(초). 보드를 조작할 수 있는 동안만 흐른다.</summary>
     public float ElapsedSeconds { get; private set; }
 
+    /// <summary>true이면 제한 시간이 흐르지 않고 시간 초과도 판정하지 않는다. 튜토리얼에서 사용한다.</summary>
+    public bool IsTimePaused { get; set; }
+
     /// <summary>현재 스테이지의 남은 제한 시간 비율(1 → 0)</summary>
     public float ClearTimeRatio => ScoreCalculator.GetClearTimeRatio(gameRule, stageNumber, ElapsedSeconds, item.UseCount);
 
@@ -50,7 +53,7 @@ public class ScoreManager : MonoBehaviour
 
     private void Update()
     {
-        if (!board.IsInputEnabled)
+        if (!board.IsInputEnabled || IsTimePaused)
         {
             return;
         }

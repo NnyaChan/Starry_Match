@@ -39,10 +39,20 @@ public struct ConstellationData
     [Tooltip("별자리를 완성했을 때 서서히 나타나는 별 이미지")]
     [SerializeField] private Sprite completeSprite;
 
+    [Tooltip("점수창에서 보여줄 대사의 시작 코드. 0이면 빈 대화창이 나온다.")]
+    [Min(0)]
+    [SerializeField] private int clearDialogueStartCode;
+
+    [Tooltip("출력할 대사의 끝 코드 (이 코드까지 포함)")]
+    [Min(0)]
+    [SerializeField] private int clearDialogueEndCode;
+
     public string ConstellationName => constellationName;
     public BoardConfigSO BoardConfig => boardConfig;
     public IReadOnlyList<ConstellationPart> Parts => parts ?? Array.Empty<ConstellationPart>();
     public Sprite CompleteSprite => completeSprite;
+    public int ClearDialogueStartCode => clearDialogueStartCode;
+    public int ClearDialogueEndCode => clearDialogueEndCode;
 }
 
 /// <summary>전체 별자리 목록. 배열 순서대로 스테이지가 진행된다.</summary>

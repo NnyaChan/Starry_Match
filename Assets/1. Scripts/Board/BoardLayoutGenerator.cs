@@ -19,6 +19,21 @@ public static class BoardLayoutGenerator
         return GetColumnCount(config, pattern) * GetRowCount(config, pattern);
     }
 
+    /// <summary>
+    /// 배열의 칸 번호를 보드 좌표로 바꾼다. 화면의 왼쪽 위가 0열 0행이며, 층은 맨 위의 두 층을 기준으로 한다.
+    /// 배치가 정해진 튜토리얼 보드에서 사용한다.
+    /// </summary>
+    public static BoardSlot GetSlot(BoardConfigSO config, LayerPattern pattern, int column, int row)
+    {
+        int offset = pattern == LayerPattern.Upper ? UpperLayerOffset : 0;
+        int layer = pattern == LayerPattern.Upper ? config.LayerCount - 1 : config.LayerCount - 2;
+        int rowFromBottom = GetRowCount(config, pattern) - 1 - row;
+        return new BoardSlot(
+            layer,
+            column * BoardRule.SlotSize + offset,
+            rowFromBottom * BoardRule.SlotSize + offset);
+    }
+
     /// <summary>모든 층을 합친 장수를 반환한다.</summary>
     public static int GetTotalPanelCount(BoardConfigSO config)
     {
@@ -98,12 +113,14 @@ public static class BoardLayoutGenerator
         return depth % 2 == 0 ? LayerPattern.Upper : LayerPattern.Lower;
     }
 
-    private static int GetColumnCount(BoardConfigSO config, LayerPattern pattern)
+    /// <summary>해당 배열의 가로 칸 수를 반환한다.</summary>
+    public static int GetColumnCount(BoardConfigSO config, LayerPattern pattern)
     {
         return pattern == LayerPattern.Upper ? config.BoardWidth - 1 : config.BoardWidth;
     }
 
-    private static int GetRowCount(BoardConfigSO config, LayerPattern pattern)
+    /// <summary>해당 배열의 세로 칸 수를 반환한다.</summary>
+    public static int GetRowCount(BoardConfigSO config, LayerPattern pattern)
     {
         return pattern == LayerPattern.Upper ? config.BoardHeight - 1 : config.BoardHeight;
     }

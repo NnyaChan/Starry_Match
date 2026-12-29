@@ -49,10 +49,14 @@ public class SoundManager : MonoBehaviour
     private AudioSource bgmSource;
     private AudioSource sfxSource;
 
+    // 보드 생성음만 재생한다. 새 보드가 나타나면 이전 생성음을 끊기 위해 따로 둔다.
+    private AudioSource boardBuiltSource;
+
     private void Awake()
     {
         bgmSource = CreateSource(true);
         sfxSource = CreateSource(false);
+        boardBuiltSource = CreateSource(false);
     }
 
     private void OnEnable()
@@ -91,8 +95,11 @@ public class SoundManager : MonoBehaviour
         switch (state)
         {
             case GameState.Title:
+                // 보드가 나타나는 중에 홈 버튼으로 나오면 생성음이 남아 있다.
+                boardBuiltSource.Stop();
                 PlayBgm(titleBgm);
                 break;
+            case GameState.Tutorial:
             case GameState.Playing:
                 PlayBgm(playingBgm);
                 break;
@@ -112,9 +119,11 @@ public class SoundManager : MonoBehaviour
         PlaySfx(trayOverSfx);
     }
 
+    // 보드가 나타나는 중에 튜토리얼을 건너뛰면 생성음이 겹치므로, 이전 생성음을 멈추고 새로 재생한다.
     private void HandleBoardBuilt()
     {
-        PlaySfx(boardBuiltSfx);
+        boardBuiltSource.Stop();
+        PlaySfx(boardBuiltSource, boardBuiltSfx);
     }
 
     private void HandleShuffled()
@@ -164,9 +173,14 @@ public class SoundManager : MonoBehaviour
     // 효과음끼리는 서로 끊지 않고 겹쳐서 재생한다. 아직 넣지 않은 클립은 건너뛴다.
     private void PlaySfx(AudioClip clip)
     {
+        PlaySfx(sfxSource, clip);
+    }
+
+    private void PlaySfx(AudioSource source, AudioClip clip)
+    {
         if (clip != null)
         {
-            sfxSource.PlayOneShot(clip, sfxVolume);
+            source.PlayOneShot(clip, sfxVolume);
         }
     }
 

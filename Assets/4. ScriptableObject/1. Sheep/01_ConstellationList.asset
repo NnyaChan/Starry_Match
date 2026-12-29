@@ -32,3 +32,5 @@ MonoBehaviour:
       inactiveSprite: {fileID: 21300000, guid: 56e43d9f1c3fcd54ea1d3731382bdb39, type: 3}
       activeSprite: {fileID: 21300000, guid: 995baa7c796a2ad4eb745281d3f6d1e7, type: 3}
     completeSprite: {fileID: 21300000, guid: d1de8cc5ce57c8642a3ba74f89885c08, type: 3}
+    clearDialogueStartCode: 1001
+    clearDialogueEndCode: 1099
