@@ -1,7 +1,7 @@
 using UnityEngine;
 
-/// <summary>별자리 파츠가 활성화될 때마다 캐릭터 애니메이션을 1번 재생한다. 씬에 배치한 캐릭터 오브젝트에 붙인다.</summary>
-[RequireComponent(typeof(Animator))]
+/// <summary>별자리 파츠가 활성화될 때마다 캐릭터가 나타나 애니메이션을 1번 재생하고 사라진다. 씬에 배치한 캐릭터 오브젝트에 붙인다.</summary>
+[RequireComponent(typeof(Animator), typeof(SpriteRenderer))]
 public class CharacterView : MonoBehaviour
 {
     // Animator.Play에 0을 넘기면 현재 상태를 다시 재생한다.
@@ -11,11 +11,13 @@ public class CharacterView : MonoBehaviour
     [SerializeField] private ConstellationManager constellation;
 
     private Animator animator;
+    private SpriteRenderer spriteRenderer;
     private bool isPlaying;
 
     private void Awake()
     {
         animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
 
         if (animator.runtimeAnimatorController == null)
         {
@@ -23,10 +25,10 @@ public class CharacterView : MonoBehaviour
         }
     }
 
-    // 평소에는 첫 장면에서 멈춰 있는다.
+    // 재생 중이 아닐 때는 이미지만 숨긴다. 오브젝트를 끄면 파츠 활성화 이벤트를 받을 수 없다.
     private void OnEnable()
     {
-        isPlaying = false;
+        SetPlaying(false);
         animator.speed = 0f;
         constellation.PartActivated += HandlePartActivated;
     }
@@ -42,7 +44,7 @@ public class CharacterView : MonoBehaviour
     {
         if (isPlaying && animator.GetCurrentAnimatorStateInfo(BaseLayer).normalizedTime >= 1f)
         {
-            isPlaying = false;
+            SetPlaying(false);
             PlayFromStart(0f);
         }
     }
@@ -55,8 +57,14 @@ public class CharacterView : MonoBehaviour
             return;
         }
 
-        isPlaying = true;
+        SetPlaying(true);
         PlayFromStart(1f);
+    }
+
+    private void SetPlaying(bool playing)
+    {
+        isPlaying = playing;
+        spriteRenderer.enabled = playing;
     }
 
     // 속도가 0이면 첫 장면에서 멈춘다.
