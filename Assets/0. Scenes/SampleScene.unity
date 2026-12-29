@@ -5600,6 +5600,8 @@ MonoBehaviour:
   score: {fileID: 1821531745}
   fillImage: {fileID: 1571883660}
   dropSpeed: 0.5
+  drainDuration: 0.8
+  drainEase: 7
 --- !u!1 &1732373855
 GameObject:
   m_ObjectHideFlags: 0
