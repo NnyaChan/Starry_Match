@@ -31,4 +31,4 @@ MonoBehaviour:
       requiredMatchCount: 4
       inactiveSprite: {fileID: 21300000, guid: 39166b9324636d34fa6510f7422750c5, type: 3}
       activeSprite: {fileID: 21300000, guid: b6b4b4cea68ea6a4c9d589b92d5d6589, type: 3}
-    completeSprite: {fileID: 21300000, guid: 5bc8e27e09441ce4781ea1cda4ae7987, type: 3}
+    completeSprite: {fileID: 7217748275330174820, guid: 874eeda416ff6ba40b307c777ca6d2c7, type: 3}
