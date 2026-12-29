@@ -21,4 +21,4 @@ MonoBehaviour:
   clearScoreMin: 20
   clearScoreTimeUnit: 1
   clearScoreItemPenalty: 10
-  timeLimitPerStage: 30
+  timeLimitPerStage: 60

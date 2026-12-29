@@ -81,13 +81,23 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    /// <summary>시작 창으로 돌아간다. 종료 창 버튼의 OnClick에 연결한다.</summary>
+    /// <summary>진행 중이던 게임을 모두 초기화하고 시작 창으로 돌아간다. 홈 버튼과 종료 창 버튼의 OnClick에 연결한다.</summary>
     public void ReturnToTitle()
     {
-        if (State == GameState.Ending)
+        if (State == GameState.Title)
         {
-            ChangeState(GameState.Title);
+            return;
         }
+
+        // 게임 오버나 클리어로 넘어가기를 기다리는 중이었다면 취소한다.
+        StopAllCoroutines();
+        isClearing = false;
+
+        tray.Clear();
+        board.ClearBoard();
+        stage.ResetToFirst();
+        score.ResetScore();
+        ChangeState(GameState.Title);
     }
 
     /// <summary>다음 스테이지로 넘어간다. 마지막 별자리였다면 엔딩으로 간다. 점수창의 다음 버튼 OnClick에 연결한다.</summary>

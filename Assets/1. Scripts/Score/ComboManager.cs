@@ -13,6 +13,12 @@ public class ComboManager : MonoBehaviour
     [SerializeField] private BoardView boardView;
     [SerializeField] private MatchEffectView matchEffectView;
 
+    [Tooltip("얼음과 구름 이펙트. 비워 두면 이펙트 중에도 콤보 시간이 흐른다.")]
+    [SerializeField] private ObstacleView obstacleView;
+
+    [Tooltip("별자리 파츠 이펙트. 비워 두면 이펙트 중에도 콤보 시간이 흐른다.")]
+    [SerializeField] private PartEffectView partEffectView;
+
     // 재생 중인 연출 수. 연출이 겹칠 수 있으므로 모두 끝났을 때만 타이머를 재개한다.
     private int playingEffectCount;
     private float remainingTime;
@@ -35,6 +41,18 @@ public class ComboManager : MonoBehaviour
         boardView.EffectFinished += HandleEffectFinished;
         matchEffectView.EffectStarted += HandleEffectStarted;
         matchEffectView.EffectFinished += HandleEffectFinished;
+
+        if (obstacleView != null)
+        {
+            obstacleView.EffectStarted += HandleEffectStarted;
+            obstacleView.EffectFinished += HandleEffectFinished;
+        }
+
+        if (partEffectView != null)
+        {
+            partEffectView.EffectStarted += HandleEffectStarted;
+            partEffectView.EffectFinished += HandleEffectFinished;
+        }
     }
 
     private void OnDisable()
@@ -47,6 +65,19 @@ public class ComboManager : MonoBehaviour
         boardView.EffectFinished -= HandleEffectFinished;
         matchEffectView.EffectStarted -= HandleEffectStarted;
         matchEffectView.EffectFinished -= HandleEffectFinished;
+
+        if (obstacleView != null)
+        {
+            obstacleView.EffectStarted -= HandleEffectStarted;
+            obstacleView.EffectFinished -= HandleEffectFinished;
+        }
+
+        if (partEffectView != null)
+        {
+            partEffectView.EffectStarted -= HandleEffectStarted;
+            partEffectView.EffectFinished -= HandleEffectFinished;
+        }
+
         playingEffectCount = 0;
     }
 

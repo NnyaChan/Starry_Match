@@ -10,6 +10,11 @@ public static class BoardRule
     /// <summary>상층 패에 가려지지 않고, 같은 층의 4면 중 1면 이상 열려 있으면 true.</summary>
     public static bool IsSelectable(BoardSlot target, IReadOnlyList<BoardSlot> occupiedSlots)
     {
+        if (IsCovered(target, occupiedSlots))
+        {
+            return false;
+        }
+
         bool leftBlocked = false;
         bool rightBlocked = false;
         bool downBlocked = false;
@@ -17,11 +22,6 @@ public static class BoardRule
 
         foreach (BoardSlot other in occupiedSlots)
         {
-            if (other.Layer > target.Layer && IsOverlapping(target, other))
-            {
-                return false;
-            }
-
             if (other.Layer != target.Layer)
             {
                 continue;
@@ -44,6 +44,20 @@ public static class BoardRule
         }
 
         return !(leftBlocked && rightBlocked && downBlocked && upBlocked);
+    }
+
+    /// <summary>상층 패에 조금이라도 가려져 있으면 true.</summary>
+    public static bool IsCovered(BoardSlot target, IReadOnlyList<BoardSlot> occupiedSlots)
+    {
+        foreach (BoardSlot other in occupiedSlots)
+        {
+            if (other.Layer > target.Layer && IsOverlapping(target, other))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>두 자리의 사각형이 겹치는지 판정한다. 변끼리 맞닿은 것은 겹침이 아니다.</summary>

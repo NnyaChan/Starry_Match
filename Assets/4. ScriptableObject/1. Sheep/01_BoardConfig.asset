@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardConfigSO
   boardWidth: 8
   boardHeight: 4
+  layerCount: 2
   upperPanelCount: 21
   lowerPanelCount: 31
   panels:
@@ -27,3 +28,7 @@ MonoBehaviour:
     count: 14
   - panel: {fileID: 11400000, guid: 6d40e4a81b322804f9e40824ef7e1839, type: 2}
     count: 14
+  iceCount: 3
+  cloudStartCount: 5
+  cloudRemoveInterval: 3
+  cloudAddInterval: 5

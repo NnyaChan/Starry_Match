@@ -30,3 +30,7 @@ MonoBehaviour:
     count: 18
   - panel: {fileID: 11400000, guid: 71756437b999acb48979231a1cb80c44, type: 2}
     count: 16
+  iceCount: 4
+  cloudStartCount: 6
+  cloudRemoveInterval: 3
+  cloudAddInterval: 5

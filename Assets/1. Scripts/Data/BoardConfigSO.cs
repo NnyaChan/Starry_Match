@@ -26,7 +26,7 @@ public class BoardConfigSO : ScriptableObject
     private const int MinLayerCount = 2;
 
     // 이동 중인 패와 트레이의 패(정렬 순서 10)가 항상 보드보다 위에 그려지는 최대 층수
-    private const int MaxLayerCount = 10;
+    public const int MaxLayerCount = 10;
 
     [Tooltip("보드 가로 칸 수")]
     [Min(1)]
@@ -51,6 +51,24 @@ public class BoardConfigSO : ScriptableObject
     [Tooltip("패널 종류별 개수")]
     [SerializeField] private PanelCount[] panels = Array.Empty<PanelCount>();
 
+    [Header("얼음")]
+    [Tooltip("보드를 만들 때 생기는 얼음 개수. 0이면 나오지 않는다. 놓을 자리가 모자라면 입력한 값보다 적게 나온다.")]
+    [Min(0)]
+    [SerializeField] private int iceCount;
+
+    [Header("구름")]
+    [Tooltip("시작할 때 구름이 덮는 패의 수. 0이면 이 스테이지에는 구름이 나오지 않는다.")]
+    [Min(0)]
+    [SerializeField] private int cloudStartCount;
+
+    [Tooltip("몇 쌍을 맞출 때마다 구름 1개를 없앨지")]
+    [Min(1)]
+    [SerializeField] private int cloudRemoveInterval = 3;
+
+    [Tooltip("몇 쌍을 맞출 때마다 구름 1개를 더 만들지")]
+    [Min(1)]
+    [SerializeField] private int cloudAddInterval = 5;
+
     public int BoardWidth => boardWidth;
     public int BoardHeight => boardHeight;
     public int LayerCount => layerCount;
@@ -65,6 +83,11 @@ public class BoardConfigSO : ScriptableObject
     public int TotalPanelCount => BoardLayoutGenerator.GetTotalPanelCount(this);
 
     public IReadOnlyList<PanelCount> Panels => panels;
+
+    public int IceCount => iceCount;
+    public int CloudStartCount => cloudStartCount;
+    public int CloudRemoveInterval => cloudRemoveInterval;
+    public int CloudAddInterval => cloudAddInterval;
 
     /// <summary>보드에 든 해당 패널의 쌍 수를 반환한다.</summary>
     public int GetPairCount(PanelSO panel)

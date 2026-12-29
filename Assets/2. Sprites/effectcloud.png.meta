@@ -1,0 +1,549 @@
+fileFormatVersion: 2
+guid: 6b54c8165fdc2624982dd0d4e6a9e1fe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2624803140249645376
+    second: effectcloud_0
+  - first:
+      213: 8745019492377677277
+    second: effectcloud_1
+  - first:
+      213: -3776187836714406413
+    second: effectcloud_2
+  - first:
+      213: 2572542446772718066
+    second: effectcloud_3
+  - first:
+      213: 2347329075832398861
+    second: effectcloud_4
+  - first:
+      213: -3876806836410397091
+    second: effectcloud_5
+  - first:
+      213: -5229421015268935205
+    second: effectcloud_6
+  - first:
+      213: -6964177748950637517
+    second: effectcloud_7
+  - first:
+      213: 3064532189446402466
+    second: effectcloud_8
+  - first:
+      213: 2483286695141440709
+    second: effectcloud_9
+  - first:
+      213: 8395629145291230617
+    second: effectcloud_10
+  - first:
+      213: 6342287162839222639
+    second: effectcloud_11
+  - first:
+      213: -2917209504955904199
+    second: effectcloud_12
+  - first:
+      213: -3579208146281231579
+    second: effectcloud_13
+  - first:
+      213: 1008942286041081274
+    second: effectcloud_14
+  - first:
+      213: 7774514766996870884
+    second: effectcloud_15
+  - first:
+      213: -9102904471682662525
+    second: effectcloud_16
+  - first:
+      213: -4352013743545731033
+    second: effectcloud_17
+  - first:
+      213: -8795376718927812632
+    second: effectcloud_18
+  - first:
+      213: -3012115961440530096
+    second: effectcloud_19
+  - first:
+      213: 1405388925997278652
+    second: effectcloud_20
+  - first:
+      213: -8593575416392532856
+    second: effectcloud_21
+  - first:
+      213: -4187792466626090687
+    second: effectcloud_22
+  - first:
+      213: -8860110155791526569
+    second: effectcloud_23
+  - first:
+      213: -1347900142323697828
+    second: effectcloud_24
+  - first:
+      213: 8533240382217204522
+    second: effectcloud_25
+  - first:
+      213: -6681512811208382632
+    second: effectcloud_26
+  - first:
+      213: 1990655572033027863
+    second: effectcloud_27
+  - first:
+      213: -8256831750388073483
+    second: effectcloud_28
+  - first:
+      213: -3835569045154245644
+    second: effectcloud_29
+  - first:
+      213: -617742501253604743
+    second: effectcloud_30
+  - first:
+      213: 7240826243612434975
+    second: effectcloud_31
+  - first:
+      213: 2144392402128951751
+    second: effectcloud_32
+  - first:
+      213: -358487721308053920
+    second: effectcloud_33
+  - first:
+      213: -6050676927305199491
+    second: effectcloud_34
+  - first:
+      213: 8359585632823442554
+    second: effectcloud_35
+  - first:
+      213: 5874528308977142560
+    second: effectcloud_36
+  - first:
+      213: 2881137662098588210
+    second: effectcloud_37
+  - first:
+      213: -7270308275916294169
+    second: effectcloud_38
+  - first:
+      213: 8765593266108072810
+    second: effectcloud_39
+  - first:
+      213: 2199674449272966525
+    second: effectcloud_40
+  - first:
+      213: -8852581331255898643
+    second: effectcloud_41
+  - first:
+      213: -1643176143810487340
+    second: effectcloud_42
+  - first:
+      213: 3720275687397987718
+    second: effectcloud_43
+  - first:
+      213: 3298704222944426150
+    second: effectcloud_44
+  - first:
+      213: -189235497115419748
+    second: effectcloud_45
+  - first:
+      213: 1494061299947608966
+    second: effectcloud_46
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 500
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: effectcloud_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 500
+        width: 500
+        height: 500
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 041f8eb9c8c2d6420800000000000000
+      internalID: 2624803140249645376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: effectcloud_1
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 500
+        width: 500
+        height: 500
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dddc90d25ec8c5970800000000000000
+      internalID: 8745019492377677277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: effectcloud_2
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 500
+        width: 500
+        height: 500
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fdac7b6b29489bc0800000000000000
+      internalID: -3776187836714406413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: effectcloud_3
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 500
+        width: 500
+        height: 500
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f98085b9b183b320800000000000000
+      internalID: 2572542446772718066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: effectcloud_4
+      rect:
+        serializedVersion: 2
+        x: 2000
+        y: 500
+        width: 500
+        height: 500
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d04afe79b53639020800000000000000
+      internalID: 2347329075832398861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: effectcloud_5
+      rect:
+        serializedVersion: 2
+        x: 2500
+        y: 500
+        width: 500
+        height: 500
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5ec3f4f8b0d23ac0800000000000000
+      internalID: -3876806836410397091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: effectcloud_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 500
+        height: 500
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd9bee31b4d5d67b0800000000000000
+      internalID: -5229421015268935205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: effectcloud_7
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 0
+        width: 500
+        height: 500
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3342e113c354a5f90800000000000000
+      internalID: -6964177748950637517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: effectcloud_8
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 0
+        width: 500
+        height: 500
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a1f3ba2ac7678a20800000000000000
+      internalID: 3064532189446402466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: effectcloud_9
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 0
+        width: 500
+        height: 500
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ccfb5b9718667220800000000000000
+      internalID: 2483286695141440709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: effectcloud_10
+      rect:
+        serializedVersion: 2
+        x: 2000
+        y: 0
+        width: 500
+        height: 500
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99d0007c934438470800000000000000
+      internalID: 8395629145291230617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: effectcloud_11
+      rect:
+        serializedVersion: 2
+        x: 2500
+        y: 0
+        width: 500
+        height: 500
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f694d8c5294540850800000000000000
+      internalID: 6342287162839222639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: aade46ed3d349d24c84734be4bffb7a2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":2.0},"gridSpriteSize":{"x":500.0,"y":500.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      effectcloud_0: 2624803140249645376
+      effectcloud_1: 8745019492377677277
+      effectcloud_10: 8395629145291230617
+      effectcloud_11: 6342287162839222639
+      effectcloud_2: -3776187836714406413
+      effectcloud_3: 2572542446772718066
+      effectcloud_4: 2347329075832398861
+      effectcloud_5: -3876806836410397091
+      effectcloud_6: -5229421015268935205
+      effectcloud_7: -6964177748950637517
+      effectcloud_8: 3064532189446402466
+      effectcloud_9: 2483286695141440709
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

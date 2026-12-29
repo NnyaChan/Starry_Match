@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +11,9 @@ public class ConstellationView : MonoBehaviour
     [SerializeField] private Image[] partImages;
 
     private ConstellationData current;
+
+    /// <summary>파츠가 활성화 이미지로 바뀐 직후에 발생한다. (바뀐 파츠 이미지) 이펙트는 PartEffectView가 맡는다.</summary>
+    public event Action<Image> PartShown;
 
     private void OnEnable()
     {
@@ -47,6 +51,11 @@ public class ConstellationView : MonoBehaviour
     private void HandlePartActivated(int index)
     {
         SetSprite(index, current.Parts[index].ActiveSprite);
+
+        if (index < partImages.Length)
+        {
+            PartShown?.Invoke(partImages[index]);
+        }
     }
 
     private void SetSprite(int index, Sprite sprite)

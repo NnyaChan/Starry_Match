@@ -53,19 +53,21 @@ public static class BoardLayoutGenerator
     }
 
     /// <summary>보드를 처음 만들 때 패 종류를 섞는다. 트레이가 비어 있는 것으로 본다.</summary>
-    public static bool ShufflePanels(IReadOnlyList<BoardSlot> slots, List<PanelSO> panels)
+    public static bool ShufflePanels(
+        IReadOnlyList<BoardSlot> slots, List<PanelSO> panels, HashSet<BoardSlot> iceSlots)
     {
-        return ShufflePanels(slots, panels, Array.Empty<PanelSO>(), false);
+        return ShufflePanels(slots, panels, iceSlots, Array.Empty<PanelSO>(), false);
     }
 
     /// <summary>
     /// 패 종류를 섞는다. panels[i]가 slots[i]에 놓인다.
     /// 선택 가능한 패로 맞출 수 있는 짝을 1쌍 이상 만들며, 만들 수 없으면 false를 반환한다.
     /// 보드 안에서 짝을 만들 수 없으면 트레이의 패와 맞는 패를 선택 가능한 자리에 놓는다.
+    /// 얼음 패는 고를 수 없으므로 맞출 수 있는 짝으로 치지 않는다.
     /// 트레이가 가득 차면 보드의 짝은 맞출 수 없으므로 처음부터 트레이의 패와 맞춘다.
     /// </summary>
     public static bool ShufflePanels(
-        IReadOnlyList<BoardSlot> slots, List<PanelSO> panels,
+        IReadOnlyList<BoardSlot> slots, List<PanelSO> panels, HashSet<BoardSlot> iceSlots,
         IReadOnlyCollection<PanelSO> trayPanels, bool isTrayFull)
     {
         Shuffle(panels);
@@ -73,7 +75,7 @@ public static class BoardLayoutGenerator
         List<int> selectable = new List<int>();
         for (int i = 0; i < slots.Count; i++)
         {
-            if (BoardRule.IsSelectable(slots[i], slots))
+            if (!iceSlots.Contains(slots[i]) && BoardRule.IsSelectable(slots[i], slots))
             {
                 selectable.Add(i);
             }
@@ -219,7 +221,8 @@ public static class BoardLayoutGenerator
         return -1;
     }
 
-    private static void Shuffle<T>(List<T> list)
+    /// <summary>목록의 순서를 무작위로 섞는다.</summary>
+    public static void Shuffle<T>(List<T> list)
     {
         for (int i = list.Count - 1; i > 0; i--)
         {

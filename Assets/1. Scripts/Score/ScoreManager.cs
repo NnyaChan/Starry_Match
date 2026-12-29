@@ -62,9 +62,11 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
-    /// <summary>새 게임을 시작할 때 호출한다. 점수를 0으로 되돌린다.</summary>
+    /// <summary>새 게임을 시작하거나 시작 창으로 돌아갈 때 호출한다. 점수와 스테이지 기록을 모두 초기화한다.</summary>
     public void ResetScore()
     {
+        stageStartScore = 0;
+        ResetStageRecord();
         SetScore(0);
     }
 

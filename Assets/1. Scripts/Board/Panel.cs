@@ -19,8 +19,11 @@ public class Panel : MonoBehaviour, IPointerClickHandler
     private const float ShardMinDistanceRatio = 0.4f;
     private const float ShardMaxRotation = 360f;
 
-    // 조각이 배경과 아이콘보다 위에 그려지도록 하는 정렬 순서
-    private const int ShardSortingOrder = 2;
+    // 조각이 배경, 아이콘, 방해요소보다 위에 그려지도록 하는 정렬 순서
+    private const int ShardSortingOrder = 3;
+
+    // 구름이 있는 패의 정렬 순서. 보드의 어떤 층보다 낮지 않고, 이동 중인 패보다는 아래이다.
+    private const int CloudSortingOrder = BoardConfigSO.MaxLayerCount - 1;
 
     [SerializeField] private SpriteRenderer background;
     [SerializeField] private SpriteRenderer icon;
@@ -34,6 +37,16 @@ public class Panel : MonoBehaviour, IPointerClickHandler
     [Tooltip("선택할 수 없는 맨 아래층 패에 곱할 색상")]
     [SerializeField] private Color lowerBlockedColor = new Color(0.45f, 0.45f, 0.45f, 1f);
 
+    [Header("방해요소")]
+    [Tooltip("얼음과 구름을 표시할 자식 오브젝트. 정렬 순서는 Icon보다 커야 한다.")]
+    [SerializeField] private SpriteRenderer obstacle;
+
+    [Tooltip("이웃 패가 0, 1, 2방향 사라졌을 때의 얼음 이미지 (순서대로 3장)")]
+    [SerializeField] private Sprite[] iceSprites = Array.Empty<Sprite>();
+
+    [Tooltip("패를 덮는 구름 이미지")]
+    [SerializeField] private Sprite cloudSprite;
+
     // 프리팹의 Background에 들어 있던 이미지. 일반 패널의 배경으로 쓴다.
     private Sprite normalBackground;
     private Color backgroundColor;
@@ -46,9 +59,18 @@ public class Panel : MonoBehaviour, IPointerClickHandler
     private Color tint = Color.white;
     private float alpha = 1f;
 
+    // 구름이 옆 패에 잘리지 않도록 정렬 순서를 올린 상태인지 여부
+    private bool isRaised;
+
     public PanelSO Data { get; private set; }
     public BoardSlot Slot { get; private set; }
     public bool IsSelectable { get; private set; }
+
+    /// <summary>위층 패에 가려져 있는지 여부</summary>
+    public bool IsCovered { get; private set; }
+
+    /// <summary>패에 붙은 방해요소. 패 종류를 섞어도 그대로 남는다.</summary>
+    public ObstacleType Obstacle { get; private set; }
 
     /// <summary>패 배경의 가로세로 크기 (배율 1 기준). 보드 간격과 트레이 배율을 계산할 때 사용한다.</summary>
     public Vector2 Size { get; private set; }
@@ -87,13 +109,16 @@ public class Panel : MonoBehaviour, IPointerClickHandler
 
     public void SetSortingOrder(int sortingOrder)
     {
+        isRaised = false;
         GetComponent<SortingGroup>().sortingOrder = sortingOrder;
     }
 
-    /// <summary>정렬 순서를 보드의 층에 맞게 되돌린다.</summary>
+    /// <summary>정렬 순서를 보드의 층에 맞게 되돌린다. 구름이 있는 패는 보드의 다른 패보다 위에 그린다.</summary>
     public void ResetSortingOrder()
     {
-        SetSortingOrder(Slot.Layer);
+        bool shouldRaise = ShouldRaise();
+        SetSortingOrder(shouldRaise ? CloudSortingOrder : Slot.Layer);
+        isRaised = shouldRaise;
     }
 
     /// <summary>
@@ -130,11 +155,42 @@ public class Panel : MonoBehaviour, IPointerClickHandler
         Clicked?.Invoke(this);
     }
 
-    public void SetSelectable(bool isSelectable)
+    public void SetSelectable(bool isSelectable, bool isCovered)
     {
         IsSelectable = isSelectable;
+        IsCovered = isCovered;
+        RefreshRaised();
         tint = isSelectable ? Color.white : blockedColor;
         ApplyColor();
+    }
+
+    /// <summary>방해요소를 붙이거나 뗀다. 구름이 있는 동안에는 아이콘을 숨긴다.</summary>
+    public void SetObstacle(ObstacleType type)
+    {
+        Obstacle = type;
+        icon.enabled = type != ObstacleType.Cloud;
+        RefreshRaised();
+
+        switch (type)
+        {
+            case ObstacleType.Ice:
+                SetIceStage(0);
+                break;
+            case ObstacleType.Cloud:
+                SetObstacleSprite(cloudSprite);
+                break;
+            default:
+                SetObstacleSprite(null);
+                break;
+        }
+
+        ApplyColor();
+    }
+
+    /// <summary>사라진 방향의 수에 맞는 얼음 이미지로 바꾼다.</summary>
+    public void SetIceStage(int removedSideCount)
+    {
+        SetObstacleSprite(removedSideCount < iceSprites.Length ? iceSprites[removedSideCount] : null);
     }
 
     /// <summary>투명한 상태에서 서서히 나타나는 연출을 재생한다. 보드가 새로 생길 때 사용한다.</summary>
@@ -155,7 +211,7 @@ public class Panel : MonoBehaviour, IPointerClickHandler
         background.transform.DOKill(true);
         icon.transform.DOKill(true);
         tint = Color.white;
-        ApplyColor();
+        SetObstacle(ObstacleType.None);
 
         Vector3 backgroundScale = background.transform.localScale;
         Vector3 iconScale = icon.transform.localScale;
@@ -217,6 +273,29 @@ public class Panel : MonoBehaviour, IPointerClickHandler
             : normalBackground;
     }
 
+    // 되돌리기로 위층 패가 돌아와 가려지면 구름도 그 패의 아래로 내려간다.
+    private bool ShouldRaise()
+    {
+        return Obstacle == ObstacleType.Cloud && !IsCovered;
+    }
+
+    // 상태가 바뀔 때만 적용해 이동 중인 패의 정렬 순서를 건드리지 않는다.
+    private void RefreshRaised()
+    {
+        if (isRaised != ShouldRaise())
+        {
+            ResetSortingOrder();
+        }
+    }
+
+    private void SetObstacleSprite(Sprite sprite)
+    {
+        if (obstacle != null)
+        {
+            obstacle.sprite = sprite;
+        }
+    }
+
     private void SetAlpha(float value)
     {
         alpha = value;
@@ -229,6 +308,14 @@ public class Panel : MonoBehaviour, IPointerClickHandler
         color.a *= alpha;
         background.color = backgroundColor * color;
         icon.color = iconColor * color;
+
+        if (obstacle != null)
+        {
+            // 얼음 패는 항상 어두우므로, 얼음 이미지는 위층에 가려졌을 때만 어둡게 한다.
+            Color obstacleColor = Obstacle == ObstacleType.Ice && !IsCovered ? Color.white : tint;
+            obstacleColor.a *= alpha;
+            obstacle.color = obstacleColor;
+        }
     }
 
     private void PlayAppear(Transform target, float duration, Ease ease)

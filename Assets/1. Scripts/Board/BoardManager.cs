@@ -18,8 +18,11 @@ public class BoardManager : MonoBehaviour
 
     private readonly List<Panel> panels = new List<Panel>();
 
-    // 현재 보드의 구성. 패의 위치를 계산할 때 사용한다.
-    private BoardConfigSO currentConfig;
+    // 보드를 만들 때 패가 있던 자리. 얼음 주위에서 사라진 방향을 셀 때 사용한다.
+    private readonly HashSet<BoardSlot> initialSlots = new HashSet<BoardSlot>();
+
+    /// <summary>현재 보드의 구성</summary>
+    public BoardConfigSO CurrentConfig { get; private set; }
 
     public IReadOnlyList<Panel> Panels => panels;
 
@@ -47,6 +50,9 @@ public class BoardManager : MonoBehaviour
     /// <summary>보드에 남은 패의 종류를 섞으면 발생한다.</summary>
     public event Action Shuffled;
 
+    /// <summary>얼음이 깨지면 발생한다. (얼음이 있던 패의 월드 좌표) 깨지는 연출은 ObstacleView가 맡는다.</summary>
+    public event Action<Vector3> IceBroken;
+
     /// <summary>별자리를 완성해 남은 패가 한꺼번에 빠지면 발생한다.
     /// 패들은 이미 목록에서 빠진 상태이며, 연출과 파괴는 BoardView가 맡는다.</summary>
     public event Action<IReadOnlyList<Panel>> PanelsBurst;
@@ -62,9 +68,19 @@ public class BoardManager : MonoBehaviour
             return false;
         }
 
-        currentConfig = config;
+        CurrentConfig = config;
         List<BoardSlot> slots = BoardLayoutGenerator.CreateSlots(config);
-        if (!BoardLayoutGenerator.ShufflePanels(slots, panelTypes))
+        initialSlots.Clear();
+        initialSlots.UnionWith(slots);
+
+        // 맞출 수 있는 짝에서 얼음 패를 빼야 하므로, 종류를 섞기 전에 얼음 자리를 먼저 정한다.
+        HashSet<BoardSlot> iceSlots = IceRule.PickIceSlots(slots, config.IceCount);
+        if (iceSlots.Count < config.IceCount)
+        {
+            Debug.LogWarning($"[보드] {config.name}: 얼음을 놓을 자리가 모자라 {iceSlots.Count}/{config.IceCount}개만 만들었습니다.", config);
+        }
+
+        if (!BoardLayoutGenerator.ShufflePanels(slots, panelTypes, iceSlots))
         {
             Debug.LogWarning($"[보드] {config.name}: 선택 가능한 짝을 만들 수 없는 구성입니다.", config);
         }
@@ -75,6 +91,11 @@ public class BoardManager : MonoBehaviour
             panel.Initialize(panelTypes[i], slots[i], config.LayerCount);
             panel.transform.localPosition = GetLocalPosition(panel);
             panel.Clicked += HandlePanelClicked;
+            if (iceSlots.Contains(slots[i]))
+            {
+                panel.SetObstacle(ObstacleType.Ice);
+            }
+
             panels.Add(panel);
         }
 
@@ -86,6 +107,7 @@ public class BoardManager : MonoBehaviour
 
     /// <summary>
     /// 보드에 남은 패의 종류를 섞는다. 자리는 바뀌지 않으며, 남은 패가 없으면 false를 반환한다.
+    /// 얼음과 구름은 패에 붙어 있으므로 그대로 남는다.
     /// 트레이의 패는 맞출 수 있는 짝을 보장할 때만 참고한다.
     /// </summary>
     public bool ShufflePanels(IReadOnlyCollection<PanelSO> trayPanels, bool isTrayFull)
@@ -97,7 +119,16 @@ public class BoardManager : MonoBehaviour
 
         List<BoardSlot> slots = panels.ConvertAll(panel => panel.Slot);
         List<PanelSO> panelTypes = panels.ConvertAll(panel => panel.Data);
-        if (!BoardLayoutGenerator.ShufflePanels(slots, panelTypes, trayPanels, isTrayFull))
+        HashSet<BoardSlot> iceSlots = new HashSet<BoardSlot>();
+        foreach (Panel panel in panels)
+        {
+            if (panel.Obstacle == ObstacleType.Ice)
+            {
+                iceSlots.Add(panel.Slot);
+            }
+        }
+
+        if (!BoardLayoutGenerator.ShufflePanels(slots, panelTypes, iceSlots, trayPanels, isTrayFull))
         {
             Debug.LogWarning("[보드] 남은 자리로는 바로 맞출 수 있는 짝을 만들 수 없습니다.");
         }
@@ -159,7 +190,7 @@ public class BoardManager : MonoBehaviour
         PanelRemoved?.Invoke(panel);
     }
 
-    /// <summary>모든 패의 선택 가능 여부를 다시 판정한다.</summary>
+    /// <summary>얼음의 상태를 갱신한 뒤, 모든 패의 선택 가능 여부를 다시 판정한다.</summary>
     private void RefreshSelectable()
     {
         List<BoardSlot> occupiedSlots = new List<BoardSlot>(panels.Count);
@@ -168,13 +199,41 @@ public class BoardManager : MonoBehaviour
             occupiedSlots.Add(panel.Slot);
         }
 
+        RefreshIce(new HashSet<BoardSlot>(occupiedSlots));
+
         foreach (Panel panel in panels)
         {
-            panel.SetSelectable(BoardRule.IsSelectable(panel.Slot, occupiedSlots));
+            bool isSelectable = panel.Obstacle != ObstacleType.Ice
+                && BoardRule.IsSelectable(panel.Slot, occupiedSlots);
+            panel.SetSelectable(isSelectable, BoardRule.IsCovered(panel.Slot, occupiedSlots));
         }
     }
 
-    private void ClearBoard()
+    // 되돌리기로 이웃 패가 돌아오면 단계도 돌아간다. 이미 깨진 얼음은 다시 얼지 않는다.
+    private void RefreshIce(HashSet<BoardSlot> occupiedSlots)
+    {
+        foreach (Panel panel in panels)
+        {
+            if (panel.Obstacle != ObstacleType.Ice)
+            {
+                continue;
+            }
+
+            int removedSideCount = IceRule.CountRemovedSides(panel.Slot, initialSlots, occupiedSlots);
+            if (removedSideCount < IceRule.BreakSideCount)
+            {
+                panel.SetIceStage(removedSideCount);
+                continue;
+            }
+
+            panel.SetObstacle(ObstacleType.None);
+            Debug.Log($"[얼음] {panel.Slot} 깨짐");
+            IceBroken?.Invoke(panel.transform.position);
+        }
+    }
+
+    /// <summary>보드에 남은 패를 연출 없이 모두 제거한다. 새 보드를 만들거나 시작 창으로 돌아갈 때 사용한다.</summary>
+    public void ClearBoard()
     {
         foreach (Panel panel in panels)
         {
@@ -189,9 +248,19 @@ public class BoardManager : MonoBehaviour
     {
         BoardSlot slot = panel.Slot;
         Vector2 cellSize = panel.Size + cellGap;
-        float column = (float)slot.X / BoardRule.SlotSize - (currentConfig.BoardWidth - 1) * 0.5f;
-        float row = (float)slot.Y / BoardRule.SlotSize - (currentConfig.BoardHeight - 1) * 0.5f;
-        return new Vector3(column * cellSize.x, row * cellSize.y, -slot.Layer * LayerDepth);
+        float column = (float)slot.X / BoardRule.SlotSize - (CurrentConfig.BoardWidth - 1) * 0.5f;
+        float row = (float)slot.Y / BoardRule.SlotSize - (CurrentConfig.BoardHeight - 1) * 0.5f;
+        return new Vector3(column * cellSize.x, row * cellSize.y, -(slot.Layer + GetDepthRatio(slot)) * LayerDepth);
+    }
+
+    // 정렬 순서가 같은 패는 카메라에 가까울수록 위에 그려진다.
+    // 아래쪽 줄일수록, 같은 줄에서는 오른쪽일수록 앞에 오도록 층 안에서의 깊이(0 이상 1 미만)를 정한다.
+    private float GetDepthRatio(BoardSlot slot)
+    {
+        int columns = CurrentConfig.BoardWidth * BoardRule.SlotSize;
+        int rows = CurrentConfig.BoardHeight * BoardRule.SlotSize;
+        int rank = (rows - 1 - slot.Y) * columns + slot.X;
+        return (float)rank / (rows * columns);
     }
 
     private static List<PanelSO> ExpandPanelTypes(BoardConfigSO config)
