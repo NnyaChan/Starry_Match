@@ -6196,7 +6196,7 @@ MonoBehaviour:
   boardView: {fileID: 1717599672}
   matchEffectView: {fileID: 457904673}
   obstacleView: {fileID: 1445611129}
-  partEffectView: {fileID: 0}
+  partEffectView: {fileID: 1824114081}
 --- !u!1 &1824114077
 GameObject:
   m_ObjectHideFlags: 0
@@ -6286,7 +6286,7 @@ MonoBehaviour:
   - {fileID: 6969212756468975225, guid: 5752b5bf4d4bf4442b9f0b0c0a0256e5, type: 3}
   - {fileID: 2819160017000438180, guid: 5752b5bf4d4bf4442b9f0b0c0a0256e5, type: 3}
   - {fileID: 2102450734421265421, guid: 5752b5bf4d4bf4442b9f0b0c0a0256e5, type: 3}
-  - {fileID: 2819160017000438180, guid: 5752b5bf4d4bf4442b9f0b0c0a0256e5, type: 3}
+  - {fileID: -1019044376, guid: 5752b5bf4d4bf4442b9f0b0c0a0256e5, type: 3}
   - {fileID: -1706760459, guid: 5752b5bf4d4bf4442b9f0b0c0a0256e5, type: 3}
   frameRate: 12
   effectSize: {x: 500, y: 500}
