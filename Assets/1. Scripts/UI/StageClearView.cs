@@ -1,6 +1,7 @@
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 /// <summary>별자리를 완성하면 별 이미지를 서서히 보여준 뒤 점수창을 띄운다. 항상 켜져 있는 오브젝트에 붙인다.</summary>
@@ -31,8 +32,16 @@ public class StageClearView : MonoBehaviour
     [Header("점수창")]
     [SerializeField] private GameObject scoreWindow;
 
-    [Tooltip("점수창에 배치한 별자리 오브젝트. 스테이지 진행 순서대로 넣으며, 현재 스테이지까지의 것이 모두 켜진다.")]
+    [Tooltip("점수창에 배치한 별자리 오브젝트 (Image 필요). 스테이지 진행 순서대로 넣는다. 이번에 완성한 별자리는 서서히 선명해지고, 아직 완성하지 않은 별자리는 흐리게 보인다.")]
     [SerializeField] private GameObject[] stageStars = new GameObject[0];
+
+    [Tooltip("아직 완성하지 않은 별자리의 불투명도")]
+    [Range(0f, 1f)]
+    [SerializeField] private float lockedStarAlpha = 0.3f;
+
+    [Tooltip("이번에 완성한 별자리가 흐린 상태에서 완전히 선명해지는 시간(초)")]
+    [Min(0f)]
+    [SerializeField] private float stageStarFadeDuration = 1f;
 
     [Tooltip("이번 스테이지에서 매치로 얻은 점수 (비워 두면 표시하지 않는다)")]
     [SerializeField] private TMP_Text matchScoreText;
@@ -40,10 +49,14 @@ public class StageClearView : MonoBehaviour
     [Tooltip("별자리 완성 점수 (비워 두면 표시하지 않는다)")]
     [SerializeField] private TMP_Text clearScoreText;
 
-    [Tooltip("현재까지의 총점")]
-    [SerializeField] private TMP_Text totalScoreText;
+    [Tooltip("이번 스테이지에서 얻은 점수 (매치 + 별자리 완성). 모든 스테이지의 합계는 종료 창에 표시한다.")]
+    [FormerlySerializedAs("totalScoreText")]
+    [SerializeField] private TMP_Text stageScoreText;
 
     private Sequence sequence;
+
+    // 점수창에서 이번에 완성한 별자리가 선명해지는 연출
+    private Tween stageStarTween;
 
     private void OnEnable()
     {
@@ -55,6 +68,7 @@ public class StageClearView : MonoBehaviour
     {
         game.StateChanged -= HandleStateChanged;
         sequence?.Kill();
+        stageStarTween?.Kill();
     }
 
     private void HandleStateChanged(GameState state)
@@ -77,7 +91,7 @@ public class StageClearView : MonoBehaviour
         if (stage.TryGetCurrent(out ConstellationData constellation) && constellation.CompleteSprite != null)
         {
             starImage.sprite = constellation.CompleteSprite;
-            SetStarAlpha(0f);
+            SetAlpha(starImage, 0f);
             starImage.gameObject.SetActive(true);
 
             sequence
@@ -92,12 +106,12 @@ public class StageClearView : MonoBehaviour
     {
         SetScoreText(matchScoreText, score.StageMatchScore);
         SetScoreText(clearScoreText, score.StageClearScore);
-        SetScoreText(totalScoreText, score.Score);
+        SetScoreText(stageScoreText, score.StageScore);
         ShowStageStars();
         scoreWindow.SetActive(true);
     }
 
-    // 지금까지 완성한 별자리를 모두 켜고, 아직 완성하지 않은 별자리는 끈다.
+    // 이전에 완성한 별자리는 선명하게, 아직 완성하지 않은 별자리는 흐리게 보여주고, 이번 별자리는 흐린 상태에서 선명해진다.
     private void ShowStageStars()
     {
         int currentIndex = stage.StageNumber - 1;
@@ -108,7 +122,20 @@ public class StageClearView : MonoBehaviour
 
         for (int i = 0; i < stageStars.Length; i++)
         {
-            stageStars[i].SetActive(i <= currentIndex);
+            stageStars[i].SetActive(true);
+            if (!stageStars[i].TryGetComponent(out Image image))
+            {
+                Debug.LogWarning($"[스테이지 클리어] '{stageStars[i].name}'에 Image가 없어 투명도를 바꿀 수 없습니다.", this);
+                continue;
+            }
+
+            SetAlpha(image, i < currentIndex ? 1f : lockedStarAlpha);
+            if (i == currentIndex)
+            {
+                stageStarTween = image.DOFade(1f, stageStarFadeDuration)
+                    .SetEase(fadeEase)
+                    .SetLink(image.gameObject);
+            }
         }
     }
 
@@ -116,15 +143,17 @@ public class StageClearView : MonoBehaviour
     {
         sequence?.Kill();
         sequence = null;
+        stageStarTween?.Kill();
+        stageStarTween = null;
         starImage.gameObject.SetActive(false);
         scoreWindow.SetActive(false);
     }
 
-    private void SetStarAlpha(float alpha)
+    private static void SetAlpha(Image image, float alpha)
     {
-        Color color = starImage.color;
+        Color color = image.color;
         color.a = alpha;
-        starImage.color = color;
+        image.color = color;
     }
 
     private static void SetScoreText(TMP_Text text, int value)

@@ -3596,7 +3596,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1043249647
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5732,9 +5732,11 @@ MonoBehaviour:
   - {fileID: 479340643}
   - {fileID: 1787852955}
   - {fileID: 2003951339}
+  lockedStarAlpha: 0.3
+  stageStarFadeDuration: 1
   matchScoreText: {fileID: 0}
   clearScoreText: {fileID: 0}
-  totalScoreText: {fileID: 1484634892}
+  stageScoreText: {fileID: 1484634892}
 --- !u!114 &1717599674
 MonoBehaviour:
   m_ObjectHideFlags: 0

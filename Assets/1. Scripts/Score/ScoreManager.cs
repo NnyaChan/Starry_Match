@@ -20,8 +20,11 @@ public class ScoreManager : MonoBehaviour
     /// <summary>현재 스테이지에서 받은 별자리 완성 점수. 완성하기 전에는 0이다.</summary>
     public int StageClearScore { get; private set; }
 
+    /// <summary>현재 스테이지에서 얻은 점수 (매치 + 별자리 완성). 이전 스테이지의 점수는 포함하지 않는다.</summary>
+    public int StageScore => Score - stageStartScore;
+
     /// <summary>현재 스테이지에서 매치로 얻은 점수</summary>
-    public int StageMatchScore => Score - stageStartScore - StageClearScore;
+    public int StageMatchScore => StageScore - StageClearScore;
 
     /// <summary>현재 스테이지의 경과 시간(초). 보드를 조작할 수 있는 동안만 흐른다.</summary>
     public float ElapsedSeconds { get; private set; }
