@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93a1563ad6d7b0440b0b78190966ab88, type: 3}
+  m_Name: 03_ConstellationList
+  m_EditorClassIdentifier: Assembly-CSharp::ConstellationSO
+  constellations:
+  - constellationName: Scorpion
+    boardConfig: {fileID: 11400000, guid: f14f3f63325fbe84a9ffe903f4b35229, type: 2}
+    parts:
+    - partName: Scorpion_Nippers
+      panel: {fileID: 11400000, guid: 1dacfdebb5cd72842a03b6b0394ccc06, type: 2}
+      requiredMatchCount: 4
+      inactiveSprite: {fileID: 21300000, guid: f9e3fe79e8e30b34db6ead253aaee076, type: 3}
+      activeSprite: {fileID: 21300000, guid: 468743a6589adfa448291c533e815d15, type: 3}
+    - partName: Scorpion_Posion
+      panel: {fileID: 11400000, guid: 2fa3611a0c20467418a5f2bdcc3151e9, type: 2}
+      requiredMatchCount: 5
+      inactiveSprite: {fileID: 21300000, guid: 9c2f1dd472b2cae49b6710234acb4691, type: 3}
+      activeSprite: {fileID: 21300000, guid: 2899afc01f4441244a6b9e7ca7c5edf6, type: 3}
+    - partName: Scorpion_Stinger
+      panel: {fileID: 11400000, guid: 51860d421b440604780b2a193c1c3aeb, type: 2}
+      requiredMatchCount: 4
+      inactiveSprite: {fileID: 21300000, guid: 39166b9324636d34fa6510f7422750c5, type: 3}
+      activeSprite: {fileID: 21300000, guid: b6b4b4cea68ea6a4c9d589b92d5d6589, type: 3}
+    completeSprite: {fileID: 21300000, guid: 5bc8e27e09441ce4781ea1cda4ae7987, type: 3}

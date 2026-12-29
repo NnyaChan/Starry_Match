@@ -31,6 +31,9 @@ public class StageClearView : MonoBehaviour
     [Header("점수창")]
     [SerializeField] private GameObject scoreWindow;
 
+    [Tooltip("점수창에 배치한 별자리 오브젝트. 스테이지 진행 순서대로 넣으며, 현재 스테이지의 것만 켜진다.")]
+    [SerializeField] private GameObject[] stageStars = new GameObject[0];
+
     [Tooltip("이번 스테이지에서 매치로 얻은 점수 (비워 두면 표시하지 않는다)")]
     [SerializeField] private TMP_Text matchScoreText;
 
@@ -90,7 +93,23 @@ public class StageClearView : MonoBehaviour
         SetScoreText(matchScoreText, score.StageMatchScore);
         SetScoreText(clearScoreText, score.StageClearScore);
         SetScoreText(totalScoreText, score.Score);
+        ShowStageStar();
         scoreWindow.SetActive(true);
+    }
+
+    // 현재 스테이지의 별자리만 켜고 나머지는 끈다.
+    private void ShowStageStar()
+    {
+        int currentIndex = stage.StageNumber - 1;
+        if (currentIndex >= stageStars.Length)
+        {
+            Debug.LogWarning($"[스테이지 클리어] {stage.StageNumber}번째 스테이지의 별자리 오브젝트가 Stage Stars에 없습니다.", this);
+        }
+
+        for (int i = 0; i < stageStars.Length; i++)
+        {
+            stageStars[i].SetActive(i == currentIndex);
+        }
     }
 
     private void Hide()

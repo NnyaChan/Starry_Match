@@ -19,4 +19,6 @@ MonoBehaviour:
   matchScore: 100
   clearScoreBase: 80
   clearScoreMin: 20
-  clearScoreTimeUnit: 10
+  clearScoreTimeUnit: 1
+  clearScoreItemPenalty: 10
+  timeLimitPerStage: 30

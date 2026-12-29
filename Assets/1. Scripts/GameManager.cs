@@ -13,7 +13,7 @@ public class GameManager : MonoBehaviour
     [Tooltip("별자리의 진행 순서와 현재 스테이지를 관리한다.")]
     [SerializeField] private StageManager stage;
 
-    [Tooltip("트레이가 초과된 뒤 게임 오버 창이 뜨기까지의 시간(초). 트레이 오버 효과음의 길이에 맞춘다.")]
+    [Tooltip("트레이 또는 시간이 초과된 뒤 게임 오버 창이 뜨기까지의 시간(초). 실패 효과음의 길이에 맞춘다.")]
     [Min(0f)]
     [SerializeField] private float gameOverDelay = 1f;
 
@@ -29,17 +29,22 @@ public class GameManager : MonoBehaviour
     /// <summary>상태가 바뀌면 발생한다. 창 전환에 사용한다.</summary>
     public event Action<GameState> StateChanged;
 
+    /// <summary>트레이 또는 시간 초과로 실패가 확정되면 발생한다. 게임 오버 창은 잠시 뒤에 뜬다.</summary>
+    public event Action Failed;
+
     private void OnEnable()
     {
         board.PanelRemoved += tray.AddPanel;
-        tray.Overflowed += HandleTrayOverflowed;
+        tray.Overflowed += FailStage;
+        score.TimeExpired += FailStage;
         constellation.Completed += CompleteStage;
     }
 
     private void OnDisable()
     {
         board.PanelRemoved -= tray.AddPanel;
-        tray.Overflowed -= HandleTrayOverflowed;
+        tray.Overflowed -= FailStage;
+        score.TimeExpired -= FailStage;
         constellation.Completed -= CompleteStage;
     }
 
@@ -132,7 +137,7 @@ public class GameManager : MonoBehaviour
     {
         if (TryBuildStage())
         {
-            score.BeginStage();
+            score.BeginStage(stage.StageNumber);
             ChangeState(GameState.Playing);
         }
     }
@@ -155,10 +160,11 @@ public class GameManager : MonoBehaviour
         return false;
     }
 
-    // 입력을 바로 막고, 트레이 오버 효과음이 재생될 시간을 둔 뒤 게임 오버로 넘어간다.
-    private void HandleTrayOverflowed()
+    // 입력을 바로 막고, 실패 효과음이 재생될 시간을 둔 뒤 게임 오버로 넘어간다.
+    private void FailStage()
     {
         board.IsInputEnabled = false;
+        Failed?.Invoke();
         StartCoroutine(MoveToGameOver());
     }
 

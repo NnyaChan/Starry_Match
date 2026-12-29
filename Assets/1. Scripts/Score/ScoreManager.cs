@@ -12,6 +12,9 @@ public class ScoreManager : MonoBehaviour
     // 재시작할 때 복구할 점수
     private int stageStartScore;
 
+    // 제한 시간을 정하는 현재 스테이지 번호 (1부터 시작)
+    private int stageNumber = 1;
+
     public int Score { get; private set; }
 
     /// <summary>현재 스테이지에서 받은 별자리 완성 점수. 완성하기 전에는 0이다.</summary>
@@ -23,8 +26,14 @@ public class ScoreManager : MonoBehaviour
     /// <summary>현재 스테이지의 경과 시간(초). 보드를 조작할 수 있는 동안만 흐른다.</summary>
     public float ElapsedSeconds { get; private set; }
 
+    /// <summary>현재 스테이지의 남은 제한 시간 비율(1 → 0)</summary>
+    public float ClearTimeRatio => ScoreCalculator.GetClearTimeRatio(gameRule, stageNumber, ElapsedSeconds, item.UseCount);
+
     /// <summary>점수가 바뀌면 발생한다.</summary>
     public event Action<int> Changed;
+
+    /// <summary>제한 시간이 다 되면 발생한다. 받는 쪽에서 보드 입력을 막아야 반복되지 않는다.</summary>
+    public event Action TimeExpired;
 
     private void OnEnable()
     {
@@ -38,9 +47,18 @@ public class ScoreManager : MonoBehaviour
 
     private void Update()
     {
-        if (board.IsInputEnabled)
+        if (!board.IsInputEnabled)
         {
-            ElapsedSeconds += Time.deltaTime;
+            return;
+        }
+
+        ElapsedSeconds += Time.deltaTime;
+
+        // 아이템 사용으로 시간이 다 깎인 경우도 여기에서 함께 판정한다.
+        if (ClearTimeRatio <= 0f)
+        {
+            Debug.Log($"[점수] 시간 초과: {ElapsedSeconds:F1}초, 아이템 {item.UseCount}회");
+            TimeExpired?.Invoke();
         }
     }
 
@@ -50,11 +68,13 @@ public class ScoreManager : MonoBehaviour
         SetScore(0);
     }
 
-    /// <summary>새 스테이지를 시작할 때 호출한다. 현재 점수를 재시작용으로 저장한다.</summary>
-    public void BeginStage()
+    /// <summary>새 스테이지를 시작할 때 호출한다. 현재 점수를 재시작용으로 저장하고, 스테이지 번호에 맞는 제한 시간을 적용한다.</summary>
+    public void BeginStage(int newStageNumber)
     {
+        stageNumber = newStageNumber;
         stageStartScore = Score;
         ResetStageRecord();
+        Debug.Log($"[점수] {stageNumber}번째 스테이지 제한 시간: {ScoreCalculator.GetTimeLimit(gameRule, stageNumber)}초");
     }
 
     /// <summary>현재 스테이지를 재시작할 때 호출한다. 점수를 스테이지 시작 시점으로 복구한다.</summary>
@@ -67,7 +87,7 @@ public class ScoreManager : MonoBehaviour
     /// <summary>별자리를 완성했을 때 1번 호출한다. 보드에 남은 패를 기준으로 완성 점수를 더한다.</summary>
     public void AddClearScore()
     {
-        int clearScore = ScoreCalculator.GetClearScore(gameRule, board.Panels.Count, ElapsedSeconds, item.UseCount);
+        int clearScore = ScoreCalculator.GetClearScore(gameRule, board.Panels.Count, stageNumber, ElapsedSeconds, item.UseCount);
         StageClearScore = clearScore;
         SetScore(Score + clearScore);
         Debug.Log($"[점수] 별자리 완성 +{clearScore} (남은 패 {board.Panels.Count}장, {ElapsedSeconds:F1}초, 아이템 {item.UseCount}회), 합계 {Score}");

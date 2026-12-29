@@ -6,7 +6,6 @@ public class SoundManager : MonoBehaviour
 {
     [SerializeField] private GameManager game;
     [SerializeField] private BoardManager board;
-    [SerializeField] private TrayManager tray;
     [SerializeField] private TrayView trayView;
     [SerializeField] private ConstellationManager constellation;
 
@@ -26,7 +25,7 @@ public class SoundManager : MonoBehaviour
     [Tooltip("별자리 파츠가 활성화되어 색이 칠해질 때")]
     [SerializeField] private AudioClip partActivatedSfx;
 
-    [Tooltip("트레이의 칸 수를 초과했을 때. GameManager의 Game Over Delay를 이 소리의 길이에 맞춘다.")]
+    [Tooltip("트레이의 칸 수나 제한 시간을 초과했을 때. GameManager의 Game Over Delay를 이 소리의 길이에 맞춘다.")]
     [SerializeField] private AudioClip trayOverSfx;
 
     [Tooltip("시작, 재시작 등 아이템이 아닌 버튼을 누를 때")]
@@ -63,7 +62,7 @@ public class SoundManager : MonoBehaviour
         board.Shuffled += HandleShuffled;
         board.PanelReturned += HandlePanelReturned;
         board.PanelsBurst += HandlePanelsBurst;
-        tray.Overflowed += HandleTrayOverflowed;
+        game.Failed += HandleFailed;
         trayView.PairOverlapped += HandlePairOverlapped;
         constellation.PartActivated += HandlePartActivated;
     }
@@ -75,7 +74,7 @@ public class SoundManager : MonoBehaviour
         board.Shuffled -= HandleShuffled;
         board.PanelReturned -= HandlePanelReturned;
         board.PanelsBurst -= HandlePanelsBurst;
-        tray.Overflowed -= HandleTrayOverflowed;
+        game.Failed -= HandleFailed;
         trayView.PairOverlapped -= HandlePairOverlapped;
         constellation.PartActivated -= HandlePartActivated;
     }
@@ -107,7 +106,7 @@ public class SoundManager : MonoBehaviour
     }
 
     // 배경음을 멈추고 효과음만 들려준다. 게임 오버 배경음은 게임 오버 창이 뜰 때 시작한다.
-    private void HandleTrayOverflowed()
+    private void HandleFailed()
     {
         bgmSource.Stop();
         PlaySfx(trayOverSfx);

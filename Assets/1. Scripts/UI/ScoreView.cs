@@ -81,7 +81,12 @@ public class ScoreView : MonoBehaviour
     {
         countSequence?.Kill();
         countSequence = null;
-        scoreText.transform.localScale = scoreTextScale;
+
+        // 씬이 닫힐 때는 점수 글자가 먼저 파괴되었을 수 있다.
+        if (scoreText != null)
+        {
+            scoreText.transform.localScale = scoreTextScale;
+        }
     }
 
     private void SetScoreText(int value)

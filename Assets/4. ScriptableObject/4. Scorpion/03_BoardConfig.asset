@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11a5145e227099e4387b7bdec62dd149, type: 3}
+  m_Name: 03_BoardConfig
+  m_EditorClassIdentifier: Assembly-CSharp::BoardConfigSO
+  boardWidth: 8
+  boardHeight: 4
+  layerCount: 4
+  upperPanelCount: 20
+  lowerPanelCount: 32
+  panels:
+  - panel: {fileID: 11400000, guid: 1dacfdebb5cd72842a03b6b0394ccc06, type: 2}
+    count: 10
+  - panel: {fileID: 11400000, guid: 2fa3611a0c20467418a5f2bdcc3151e9, type: 2}
+    count: 12
+  - panel: {fileID: 11400000, guid: 51860d421b440604780b2a193c1c3aeb, type: 2}
+    count: 10
+  - panel: {fileID: 11400000, guid: 71756437b999acb48979231a1cb80c44, type: 2}
+    count: 16
+  - panel: {fileID: 11400000, guid: c597af7de77561e40b2eb61a8ff17a52, type: 2}
+    count: 16
+  - panel: {fileID: 11400000, guid: f563f9963184cad4193c5e21c433f235, type: 2}
+    count: 16
+  - panel: {fileID: 11400000, guid: 6d40e4a81b322804f9e40824ef7e1839, type: 2}
+    count: 12
+  - panel: {fileID: 11400000, guid: 108509836cb59cc4580c6468d808f903, type: 2}
+    count: 12

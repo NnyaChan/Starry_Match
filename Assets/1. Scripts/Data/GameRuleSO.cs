@@ -35,9 +35,18 @@ public class GameRuleSO : ScriptableObject
     [Min(0)]
     [SerializeField] private int clearScoreMin = 20;
 
-    [Tooltip("몇 초마다 1점씩 깎을지 (완성 점수의 패널 1장당 점수 기준)")]
+    [Tooltip("첫 스테이지에서 몇 초마다 1점씩 깎을지 (완성 점수의 패널 1장당 점수 기준). 제한 시간이 늘어난 스테이지에서는 그만큼 천천히 깎인다.")]
     [Min(1)]
-    [SerializeField] private int clearScoreTimeUnit = 10;
+    [SerializeField] private int clearScoreTimeUnit = 1;
+
+    [Tooltip("아이템을 1회 사용할 때마다 깎을 점수 (첫 스테이지의 패널 1장당 점수 기준). 같은 점수가 깎이는 만큼 제한 시간도 줄어든다.")]
+    [Min(0)]
+    [SerializeField] private int clearScoreItemPenalty = 10;
+
+    [Header("제한 시간")]
+    [Tooltip("스테이지가 1개 넘어갈 때마다 늘어나는 제한 시간(초). 첫 스테이지에는 더하지 않는다.")]
+    [Min(0f)]
+    [SerializeField] private float timeLimitPerStage = 15f;
 
     public int TrayCapacity => trayCapacity;
     public float ComboDuration => comboDuration;
@@ -47,4 +56,6 @@ public class GameRuleSO : ScriptableObject
     public int ClearScoreBase => clearScoreBase;
     public int ClearScoreMin => clearScoreMin;
     public int ClearScoreTimeUnit => clearScoreTimeUnit;
+    public int ClearScoreItemPenalty => clearScoreItemPenalty;
+    public float TimeLimitPerStage => timeLimitPerStage;
 }
