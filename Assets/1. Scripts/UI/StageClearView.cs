@@ -21,7 +21,7 @@ public class StageClearView : MonoBehaviour
 
     [Tooltip("별 이미지가 투명한 상태에서 완전히 나타나는 시간(초)")]
     [Min(0f)]
-    [SerializeField] private float fadeDuration = 1.5f;
+    [SerializeField] private float fadeDuration = 3f;
 
     [SerializeField] private Ease fadeEase = Ease.InOutSine;
 
@@ -37,7 +37,7 @@ public class StageClearView : MonoBehaviour
 
     [Tooltip("아직 완성하지 않은 별자리의 불투명도")]
     [Range(0f, 1f)]
-    [SerializeField] private float lockedStarAlpha = 0.3f;
+    [SerializeField] private float lockedStarAlpha = 0.2f;
 
     [Tooltip("이번에 완성한 별자리가 흐린 상태에서 완전히 선명해지는 시간(초)")]
     [Min(0f)]
