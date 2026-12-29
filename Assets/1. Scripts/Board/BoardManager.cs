@@ -1,0 +1,234 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>보드 구성 데이터로 패널을 생성하고 관리한다.</summary>
+public class BoardManager : MonoBehaviour
+{
+    [SerializeField] private Panel panelPrefab;
+
+    [Tooltip("보드의 중심이 될 오브젝트. 생성된 패는 이 오브젝트의 자식이 된다.")]
+    [SerializeField] private Transform boardRoot;
+
+    [Tooltip("이웃한 패 사이의 가로세로 틈 (boardRoot 기준). 0이면 맞닿는다. 칸 간격은 패 크기에 이 값을 더해 정한다.")]
+    [SerializeField] private Vector2 cellGap = Vector2.zero;
+
+    // 겹친 패를 누를 때 위층이 먼저 선택되도록 층마다 카메라 쪽으로 당기는 거리
+    private const float LayerDepth = 0.1f;
+
+    private readonly List<Panel> panels = new List<Panel>();
+
+    // 현재 보드의 구성. 패의 위치를 계산할 때 사용한다.
+    private BoardConfigSO currentConfig;
+
+    public IReadOnlyList<Panel> Panels => panels;
+
+    private bool isInputAllowed;
+
+    /// <summary>보드가 나타나는 연출이 재생 중인지 여부. BoardView가 알려 준다.</summary>
+    public bool IsAppearing { get; set; }
+
+    /// <summary>false이면 패를 눌러도 반응하지 않는다. 허용된 상태여도 보드가 나타나는 동안에는 false다.</summary>
+    public bool IsInputEnabled
+    {
+        get => isInputAllowed && !IsAppearing;
+        set => isInputAllowed = value;
+    }
+
+    /// <summary>새 보드의 패가 모두 생성되면 발생한다. 나타나는 연출은 BoardView가 맡는다.</summary>
+    public event Action Built;
+
+    /// <summary>선택한 패가 보드에서 빠지면 발생한다. 이후 패의 관리는 받는 쪽이 맡는다.</summary>
+    public event Action<Panel> PanelRemoved;
+
+    /// <summary>패가 보드로 돌아오면 발생한다. (돌아온 패, boardRoot 기준 목적지) 이동 연출은 BoardView가 맡는다.</summary>
+    public event Action<Panel, Vector3> PanelReturned;
+
+    /// <summary>보드에 남은 패의 종류를 섞으면 발생한다.</summary>
+    public event Action Shuffled;
+
+    /// <summary>별자리를 완성해 남은 패가 한꺼번에 빠지면 발생한다.
+    /// 패들은 이미 목록에서 빠진 상태이며, 연출과 파괴는 BoardView가 맡는다.</summary>
+    public event Action<IReadOnlyList<Panel>> PanelsBurst;
+
+    /// <summary>기존 보드를 지우고 새 보드를 생성한다. 데이터가 잘못되면 false를 반환한다.</summary>
+    public bool BuildBoard(BoardConfigSO config)
+    {
+        ClearBoard();
+
+        List<PanelSO> panelTypes = ExpandPanelTypes(config);
+        if (!IsValid(config, panelTypes.Count))
+        {
+            return false;
+        }
+
+        currentConfig = config;
+        List<BoardSlot> slots = BoardLayoutGenerator.CreateSlots(config);
+        if (!BoardLayoutGenerator.ShufflePanels(slots, panelTypes))
+        {
+            Debug.LogWarning($"[보드] {config.name}: 선택 가능한 짝을 만들 수 없는 구성입니다.", config);
+        }
+
+        for (int i = 0; i < slots.Count; i++)
+        {
+            Panel panel = Instantiate(panelPrefab, boardRoot);
+            panel.Initialize(panelTypes[i], slots[i], config.LayerCount);
+            panel.transform.localPosition = GetLocalPosition(panel);
+            panel.Clicked += HandlePanelClicked;
+            panels.Add(panel);
+        }
+
+        RefreshSelectable();
+        Built?.Invoke();
+        Debug.Log($"[보드] {config.name} 생성 완료: {config.LayerCount}층, 총 {config.TotalPanelCount}장");
+        return true;
+    }
+
+    /// <summary>
+    /// 보드에 남은 패의 종류를 섞는다. 자리는 바뀌지 않으며, 남은 패가 없으면 false를 반환한다.
+    /// 트레이의 패는 맞출 수 있는 짝을 보장할 때만 참고한다.
+    /// </summary>
+    public bool ShufflePanels(IReadOnlyCollection<PanelSO> trayPanels, bool isTrayFull)
+    {
+        if (panels.Count == 0)
+        {
+            return false;
+        }
+
+        List<BoardSlot> slots = panels.ConvertAll(panel => panel.Slot);
+        List<PanelSO> panelTypes = panels.ConvertAll(panel => panel.Data);
+        if (!BoardLayoutGenerator.ShufflePanels(slots, panelTypes, trayPanels, isTrayFull))
+        {
+            Debug.LogWarning("[보드] 남은 자리로는 바로 맞출 수 있는 짝을 만들 수 없습니다.");
+        }
+
+        for (int i = 0; i < panels.Count; i++)
+        {
+            panels[i].SetData(panelTypes[i]);
+        }
+
+        Shuffled?.Invoke();
+        return true;
+    }
+
+    /// <summary>
+    /// 보드에서 빠졌던 패를 원래 자리로 되돌린다.
+    /// 섞기는 자리를 바꾸지 않으므로, 섞은 뒤에도 원래 자리는 항상 비어 있다.
+    /// </summary>
+    public void ReturnPanel(Panel panel)
+    {
+        panel.transform.SetParent(boardRoot, true);
+        panel.Clicked += HandlePanelClicked;
+        panel.SetClickable(true);
+        panels.Add(panel);
+        RefreshSelectable();
+        PanelReturned?.Invoke(panel, GetLocalPosition(panel));
+    }
+
+    /// <summary>보드에 남은 패를 한꺼번에 터뜨린다. 별자리를 완성했을 때 호출한다.</summary>
+    public void BurstPanels()
+    {
+        if (panels.Count == 0)
+        {
+            return;
+        }
+
+        List<Panel> burstPanels = new List<Panel>(panels);
+        panels.Clear();
+
+        foreach (Panel panel in burstPanels)
+        {
+            panel.Clicked -= HandlePanelClicked;
+            panel.SetClickable(false);
+        }
+
+        PanelsBurst?.Invoke(burstPanels);
+    }
+
+    private void HandlePanelClicked(Panel panel)
+    {
+        if (!IsInputEnabled || !panel.IsSelectable)
+        {
+            return;
+        }
+
+        panel.Clicked -= HandlePanelClicked;
+        panel.SetClickable(false);
+        panels.Remove(panel);
+        RefreshSelectable();
+        PanelRemoved?.Invoke(panel);
+    }
+
+    /// <summary>모든 패의 선택 가능 여부를 다시 판정한다.</summary>
+    private void RefreshSelectable()
+    {
+        List<BoardSlot> occupiedSlots = new List<BoardSlot>(panels.Count);
+        foreach (Panel panel in panels)
+        {
+            occupiedSlots.Add(panel.Slot);
+        }
+
+        foreach (Panel panel in panels)
+        {
+            panel.SetSelectable(BoardRule.IsSelectable(panel.Slot, occupiedSlots));
+        }
+    }
+
+    private void ClearBoard()
+    {
+        foreach (Panel panel in panels)
+        {
+            Destroy(panel.gameObject);
+        }
+
+        panels.Clear();
+    }
+
+    // 보드의 중심이 boardRoot의 위치에 오도록 계산한다.
+    private Vector3 GetLocalPosition(Panel panel)
+    {
+        BoardSlot slot = panel.Slot;
+        Vector2 cellSize = panel.Size + cellGap;
+        float column = (float)slot.X / BoardRule.SlotSize - (currentConfig.BoardWidth - 1) * 0.5f;
+        float row = (float)slot.Y / BoardRule.SlotSize - (currentConfig.BoardHeight - 1) * 0.5f;
+        return new Vector3(column * cellSize.x, row * cellSize.y, -slot.Layer * LayerDepth);
+    }
+
+    private static List<PanelSO> ExpandPanelTypes(BoardConfigSO config)
+    {
+        List<PanelSO> panelTypes = new List<PanelSO>(config.TotalPanelCount);
+        foreach (PanelCount entry in config.Panels)
+        {
+            if (entry.Panel == null)
+            {
+                continue;
+            }
+
+            for (int i = 0; i < entry.Count; i++)
+            {
+                panelTypes.Add(entry.Panel);
+            }
+        }
+
+        return panelTypes;
+    }
+
+    private static bool IsValid(BoardConfigSO config, int panelTypeCount)
+    {
+        if (panelTypeCount != config.TotalPanelCount)
+        {
+            Debug.LogError($"[보드] {config.name}: 등록된 패널({panelTypeCount}장)이 {config.LayerCount}개 층의 전체 장수({config.TotalPanelCount}장)와 달라 보드를 만들 수 없습니다.", config);
+            return false;
+        }
+
+        int upperCapacity = BoardLayoutGenerator.GetCapacity(config, LayerPattern.Upper);
+        int lowerCapacity = BoardLayoutGenerator.GetCapacity(config, LayerPattern.Lower);
+        if (config.UpperPanelCount > upperCapacity || config.LowerPanelCount > lowerCapacity)
+        {
+            Debug.LogError($"[보드] {config.name}: 층별 최대 장수(위층 {upperCapacity}, 아래층 {lowerCapacity})를 초과해 보드를 만들 수 없습니다.", config);
+            return false;
+        }
+
+        return true;
+    }
+}

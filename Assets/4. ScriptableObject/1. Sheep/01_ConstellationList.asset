@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93a1563ad6d7b0440b0b78190966ab88, type: 3}
+  m_Name: 01_ConstellationList
+  m_EditorClassIdentifier: Assembly-CSharp::ConstellationSO
+  constellations:
+  - constellationName: sheep
+    boardConfig: {fileID: 11400000, guid: 5874ad3778902a8469ec95694734d6ce, type: 2}
+    parts:
+    - partName: Sheep_horns
+      panel: {fileID: 11400000, guid: 3ebd6b49d3b666b40a979316a1aec385, type: 2}
+      requiredMatchCount: 2
+      inactiveSprite: {fileID: 21300000, guid: 60b1469ad2c8a1a46911f4641e408894, type: 3}
+      activeSprite: {fileID: 21300000, guid: e7ac592c816831c41bbff197a20b76f4, type: 3}
+    - partName: Sheep_Faces
+      panel: {fileID: 11400000, guid: 4de7caba60e8e5f46b9dca05234ef59d, type: 2}
+      requiredMatchCount: 3
+      inactiveSprite: {fileID: 21300000, guid: ace6a1dfc69c8f447a495a50a3d551b6, type: 3}
+      activeSprite: {fileID: 21300000, guid: 69be57aa86be4ad4c9df36da8493622d, type: 3}
+    - partName: Sheep_Wools
+      panel: {fileID: 11400000, guid: 998790560b40e2c4ab570a872cd55924, type: 2}
+      requiredMatchCount: 3
+      inactiveSprite: {fileID: 21300000, guid: 56e43d9f1c3fcd54ea1d3731382bdb39, type: 3}
+      activeSprite: {fileID: 21300000, guid: 995baa7c796a2ad4eb745281d3f6d1e7, type: 3}
+    completeSprite: {fileID: 21300000, guid: d1de8cc5ce57c8642a3ba74f89885c08, type: 3}

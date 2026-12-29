@@ -1,0 +1,68 @@
+using UnityEngine;
+
+/// <summary>별자리 파츠가 활성화될 때마다 캐릭터 애니메이션을 1번 재생한다. 씬에 배치한 캐릭터 오브젝트에 붙인다.</summary>
+[RequireComponent(typeof(Animator))]
+public class CharacterView : MonoBehaviour
+{
+    // Animator.Play에 0을 넘기면 현재 상태를 다시 재생한다.
+    private const int CurrentStateHash = 0;
+    private const int BaseLayer = 0;
+
+    [SerializeField] private ConstellationManager constellation;
+
+    private Animator animator;
+    private bool isPlaying;
+
+    private void Awake()
+    {
+        animator = GetComponent<Animator>();
+
+        if (animator.runtimeAnimatorController == null)
+        {
+            Debug.LogWarning("[캐릭터] Animator에 컨트롤러가 없어 애니메이션을 재생할 수 없습니다.", this);
+        }
+    }
+
+    // 평소에는 첫 장면에서 멈춰 있는다.
+    private void OnEnable()
+    {
+        isPlaying = false;
+        animator.speed = 0f;
+        constellation.PartActivated += HandlePartActivated;
+    }
+
+    private void OnDisable()
+    {
+        constellation.PartActivated -= HandlePartActivated;
+    }
+
+    // 애니메이터가 갱신된 뒤에 확인해야 이전 재생의 진행도를 읽지 않는다.
+    // 클립에 반복(Loop Time)이 켜져 있어도 1번만 재생되도록 여기서 멈춘다.
+    private void LateUpdate()
+    {
+        if (isPlaying && animator.GetCurrentAnimatorStateInfo(BaseLayer).normalizedTime >= 1f)
+        {
+            isPlaying = false;
+            PlayFromStart(0f);
+        }
+    }
+
+    // 재생 중에 다른 파츠가 활성화되면 처음부터 다시 재생한다.
+    private void HandlePartActivated(int index)
+    {
+        if (animator.runtimeAnimatorController == null)
+        {
+            return;
+        }
+
+        isPlaying = true;
+        PlayFromStart(1f);
+    }
+
+    // 속도가 0이면 첫 장면에서 멈춘다.
+    private void PlayFromStart(float speed)
+    {
+        animator.speed = speed;
+        animator.Play(CurrentStateHash, BaseLayer, 0f);
+    }
+}
