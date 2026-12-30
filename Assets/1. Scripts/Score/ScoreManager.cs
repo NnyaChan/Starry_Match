@@ -4,6 +4,9 @@ using UnityEngine;
 /// <summary>현재 점수와 스테이지 경과 시간을 관리한다. 계산식은 ScoreCalculator에 있다.</summary>
 public class ScoreManager : MonoBehaviour
 {
+    // 테스트 메뉴를 1번 누를 때마다 줄어드는 시간(초)
+    private const float TestTimeCut = 10f;
+
     [SerializeField] private GameRuleSO gameRule;
     [SerializeField] private ComboManager combo;
     [SerializeField] private ItemManager item;
@@ -101,6 +104,20 @@ public class ScoreManager : MonoBehaviour
         StageClearScore = clearScore;
         SetScore(Score + clearScore);
         Debug.Log($"[점수] 별자리 완성 +{clearScore} (남은 패 {board.Panels.Count}장, {ElapsedSeconds:F1}초, 아이템 {item.UseCount}회), 합계 {Score}");
+    }
+
+    // 제한 시간이 흐르는 동안에만 동작한다. 시간이 다 되면 Update에서 시간 초과로 판정한다.
+    [ContextMenu("테스트: 남은 시간 10초 줄이기")]
+    private void CutTimeForTest()
+    {
+        if (!Application.isPlaying || !board.IsInputEnabled || IsTimePaused)
+        {
+            Debug.LogWarning("[점수] 스테이지를 플레이하는 중에만 시간을 줄일 수 있습니다.");
+            return;
+        }
+
+        ElapsedSeconds += TestTimeCut;
+        Debug.Log($"[점수] 테스트: 시간 {TestTimeCut}초 감소, 남은 비율 {ClearTimeRatio:P0}");
     }
 
     private void HandleComboIncreased(int currentCombo)
