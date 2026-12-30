@@ -239,8 +239,8 @@ MonoBehaviour:
     characterName: "\uC544\uB9AC"
     expression: 0
     text: "\uD558\uC9C0\uB9CC \uAC71\uC815 \uB9C8! \uC5BC\uC74C \uC8FC\uBCC0\uC758
-      \uB124 \uBC29\uD5A5 \uC911\n\uC138 \uBC29\uD5A5\uC758 \uD328\uB97C \uC81C\uAC70\uD558\uBA74
-      \uC5BC\uC74C\uC774 \uAE68\uC838!"
+      \uC138 \uAC1C\uC758\n \uD328\uB97C \uC81C\uAC70\uD558\uBA74 \uC5BC\uC74C\uC774
+      \uAE68\uC838!"
     guideSprite: {fileID: 0}
   - code: 904
     characterName: "\uC544\uB9AC"
