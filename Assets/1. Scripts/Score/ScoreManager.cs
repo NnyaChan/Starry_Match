@@ -71,6 +71,8 @@ public class ScoreManager : MonoBehaviour
     /// <summary>새 게임을 시작하거나 시작 창으로 돌아갈 때 호출한다. 점수와 스테이지 기록을 모두 초기화한다.</summary>
     public void ResetScore()
     {
+        // 튜토리얼은 BeginStage를 거치지 않으므로, 이전 게임의 스테이지 번호가 남지 않게 첫 스테이지 기준으로 되돌린다.
+        stageNumber = 1;
         stageStartScore = 0;
         ResetStageRecord();
         SetScore(0);

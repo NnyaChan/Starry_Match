@@ -94,9 +94,18 @@ public class TutorialManager : MonoBehaviour
         return true;
     }
 
+    /// <summary>첫 스테이지의 보드가 나온 뒤에 보여줄 대사를 출력한다. 대사를 모두 넘기면 onFinished를 호출한다.</summary>
+    public void PlayStageStartDialogue(Action onFinished)
+    {
+        dialogue.Play(data.StageStartDialogueStartCode, data.StageStartDialogueEndCode, onFinished);
+    }
+
     /// <summary>튜토리얼을 중단하고 제한을 모두 푼다. 홈 버튼으로 나갈 때 사용한다.</summary>
     public void Cancel()
     {
+        // 첫 스테이지 시작 대사는 튜토리얼이 끝난 뒤에 나오므로, 진행 중이 아니어도 닫는다.
+        dialogue.Close();
+
         if (!isRunning)
         {
             return;
@@ -111,7 +120,6 @@ public class TutorialManager : MonoBehaviour
         score.IsTimePaused = false;
         combo.IsTimerPaused = false;
         slowMotion.Stop();
-        dialogue.Close();
         highlight.Hide();
         skipButton.gameObject.SetActive(false);
     }
@@ -208,19 +216,32 @@ public class TutorialManager : MonoBehaviour
 
     private IEnumerator PlayAction(TutorialAction action)
     {
-        isActionDone = false;
         if (!TryShowTarget(action))
         {
             yield break;
         }
 
-        currentAction = action.Type;
+        yield return WaitForAction(action.Type);
+
+        // 아이템을 쓰면 시간이 깎이므로, 게이지가 줄어드는 동안 강조하고 화면을 누르면 넘어간다.
+        if (action.Type == TutorialActionType.UseUndo || action.Type == TutorialActionType.UseShuffle)
+        {
+            highlight.ShowUI(timerTarget, false);
+            yield return WaitForAction(TutorialActionType.LookAtTimer);
+        }
+
+        yield return WaitForEffects();
+    }
+
+    // 행동을 허용하고, 플레이어가 그 행동을 마칠 때까지 기다린다.
+    private IEnumerator WaitForAction(TutorialActionType type)
+    {
+        isActionDone = false;
+        currentAction = type;
         while (!isActionDone)
         {
             yield return null;
         }
-
-        yield return WaitForEffects();
     }
 
     // 대상을 강조한다. 배치와 단계가 맞지 않아 진행할 수 없는 행동이면 멈추지 않도록 건너뛴다.

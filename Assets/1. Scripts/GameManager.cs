@@ -169,20 +169,48 @@ public class GameManager : MonoBehaviour
         ChangeState(GameState.BoardClear);
     }
 
-    // 튜토리얼에서 얻은 점수와 아이템 사용 기록은 버리고 첫 스테이지를 시작한다.
+    // 튜토리얼에서 얻은 점수와 아이템 사용 기록은 버리고 첫 스테이지를 준비한다.
+    // 시작 대사를 넘길 때까지 Tutorial 상태로 두고 입력을 막아, 제한 시간도 흐르지 않게 한다.
     private void FinishTutorial()
     {
         score.ResetScore();
-        BeginStage();
+        if (TryPrepareStage())
+        {
+            board.IsInputEnabled = false;
+            StartCoroutine(PlayStageStartDialogue());
+        }
+    }
+
+    // 보드가 나타나는 연출이 끝난 뒤 대사를 보여주고, 대사를 모두 넘기면 플레이를 시작한다.
+    private IEnumerator PlayStageStartDialogue()
+    {
+        yield return null;
+        while (board.IsAppearing)
+        {
+            yield return null;
+        }
+
+        tutorial.PlayStageStartDialogue(() => ChangeState(GameState.Playing));
     }
 
     private void BeginStage()
     {
-        if (TryBuildStage())
+        if (TryPrepareStage())
         {
-            score.BeginStage(stage.StageNumber);
             ChangeState(GameState.Playing);
         }
+    }
+
+    // 현재 스테이지의 보드를 만들고 점수 기록을 새로 시작한다.
+    private bool TryPrepareStage()
+    {
+        if (!TryBuildStage())
+        {
+            return false;
+        }
+
+        score.BeginStage(stage.StageNumber);
+        return true;
     }
 
     // 데이터가 잘못되어 보드를 만들 수 없으면 시작 창으로 돌아간다.

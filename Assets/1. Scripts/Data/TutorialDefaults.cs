@@ -42,9 +42,9 @@ public static class TutorialDefaults
         return new[]
         {
             // 위층 모서리의 짝
-            new TutorialStep("기본 매칭: 첫 번째 패", 101, 102, Select(Upper(3, 1))).WithBoard(1),
-            new TutorialStep("기본 매칭: 같은 문양", 103, 103, Select(Upper(1, 3))),
-            new TutorialStep("기본 매칭: 성공", 104, 104),
+            new TutorialStep("기본 매칭: 첫 번째 패", 101, 103, Select(Upper(3, 1))).WithBoard(1),
+            new TutorialStep("기본 매칭: 같은 문양", 104, 104, Select(Upper(1, 3))),
+            new TutorialStep("기본 매칭: 성공", 105, 105),
 
             // 가려진 패와 네 방향이 막힌 패를 본 뒤, 고를 수 있는 패를 고른다.
             new TutorialStep("고를 수 없는 패", 201, 202, Look(Lower(4, 4)), Look(Upper(2, 2))),
@@ -72,10 +72,13 @@ public static class TutorialDefaults
 
             // 패를 하나 고른 뒤에 되돌리기를 소개한다.
             new TutorialStep("되돌리기: 패 고르기", 0, 0, Select(Upper(1, 1))).WithBoard(2),
-            new TutorialStep("되돌리기", 601, 699, new TutorialAction(TutorialActionType.UseUndo)),
+            new TutorialStep("되돌리기", 601, 603, new TutorialAction(TutorialActionType.UseUndo)),
+
+            // 되돌리기와 섞기는 사용한 뒤 줄어든 게이지를 먼저 보여주므로, 시간 감소 대사를 다음 단계에 둔다.
+            new TutorialStep("되돌리기: 시간 감소", 604, 604),
 
             new TutorialStep("패 섞기", 701, 703, new TutorialAction(TutorialActionType.UseShuffle)),
-            new TutorialStep("패 섞기: 완료", 704, 704, Select(Upper(1, 1)), Select(Upper(3, 3))),
+            new TutorialStep("패 섞기: 완료", 704, 705, Select(Upper(1, 1)), Select(Upper(3, 3))),
 
             new TutorialStep("구름", 801, 803, Select(Upper(3, 1))).WithClouds(Upper(3, 1)),
             new TutorialStep("구름: 제거", 804, 804, Select(Upper(1, 3))),
@@ -85,7 +88,7 @@ public static class TutorialDefaults
             new TutorialStep("얼음: 마지막 방향", 905, 906, Select(Upper(1, 2))),
             new TutorialStep("얼음: 해제", 907, 907, Select(Upper(2, 2))),
 
-            new TutorialStep("마무리", 951, 999)
+            new TutorialStep("마무리", 951, 951)
         };
     }
 

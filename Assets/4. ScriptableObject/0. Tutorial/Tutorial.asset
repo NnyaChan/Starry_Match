@@ -73,7 +73,7 @@ MonoBehaviour:
   - stepName: "\uAE30\uBCF8 \uB9E4\uCE6D: \uCCAB \uBC88\uC9F8 \uD328"
     boardNumber: 1
     dialogueStartCode: 101
-    dialogueEndCode: 102
+    dialogueEndCode: 103
     isComboStep: 0
     cloudCells: []
     actions:
@@ -84,8 +84,8 @@ MonoBehaviour:
         row: 1
   - stepName: "\uAE30\uBCF8 \uB9E4\uCE6D: \uAC19\uC740 \uBB38\uC591"
     boardNumber: 0
-    dialogueStartCode: 103
-    dialogueEndCode: 103
+    dialogueStartCode: 104
+    dialogueEndCode: 104
     isComboStep: 0
     cloudCells: []
     actions:
@@ -96,8 +96,8 @@ MonoBehaviour:
         row: 3
   - stepName: "\uAE30\uBCF8 \uB9E4\uCE6D: \uC131\uACF5"
     boardNumber: 0
-    dialogueStartCode: 104
-    dialogueEndCode: 104
+    dialogueStartCode: 105
+    dialogueEndCode: 105
     isComboStep: 0
     cloudCells: []
     actions: []
@@ -312,7 +312,7 @@ MonoBehaviour:
   - stepName: "\uB418\uB3CC\uB9AC\uAE30"
     boardNumber: 0
     dialogueStartCode: 601
-    dialogueEndCode: 699
+    dialogueEndCode: 603
     isComboStep: 0
     cloudCells: []
     actions:
@@ -321,6 +321,13 @@ MonoBehaviour:
         layer: 0
         column: 0
         row: 0
+  - stepName: "\uB418\uB3CC\uB9AC\uAE30: \uC2DC\uAC04 \uAC10\uC18C"
+    boardNumber: 0
+    dialogueStartCode: 604
+    dialogueEndCode: 604
+    isComboStep: 0
+    cloudCells: []
+    actions: []
   - stepName: "\uD328 \uC11E\uAE30"
     boardNumber: 0
     dialogueStartCode: 701
@@ -336,7 +343,7 @@ MonoBehaviour:
   - stepName: "\uD328 \uC11E\uAE30: \uC644\uB8CC"
     boardNumber: 0
     dialogueStartCode: 704
-    dialogueEndCode: 704
+    dialogueEndCode: 705
     isComboStep: 0
     cloudCells: []
     actions:
@@ -433,7 +440,9 @@ MonoBehaviour:
   - stepName: "\uB9C8\uBB34\uB9AC"
     boardNumber: 0
     dialogueStartCode: 951
-    dialogueEndCode: 999
+    dialogueEndCode: 951
     isComboStep: 0
     cloudCells: []
     actions: []
+  stageStartDialogueStartCode: 952
+  stageStartDialogueEndCode: 952

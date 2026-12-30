@@ -215,9 +215,20 @@ public class TutorialSO : ScriptableObject
     [SerializeField] private TutorialBoard[] boards = TutorialDefaults.CreateBoards();
     [SerializeField] private TutorialStep[] steps = TutorialDefaults.CreateSteps();
 
+    [Header("첫 스테이지 시작 대사")]
+    [Tooltip("튜토리얼이 끝나고 첫 스테이지의 보드가 나온 뒤 출력할 대사의 시작 코드. 0이면 대사 없이 시작한다.")]
+    [Min(0)]
+    [SerializeField] private int stageStartDialogueStartCode = 952;
+
+    [Tooltip("첫 스테이지 시작 대사의 끝 코드 (이 코드까지 포함)")]
+    [Min(0)]
+    [SerializeField] private int stageStartDialogueEndCode = 952;
+
     public ConstellationData Constellation => constellation;
     public IReadOnlyList<TutorialBoard> Boards => boards;
     public IReadOnlyList<TutorialStep> Steps => steps;
+    public int StageStartDialogueStartCode => stageStartDialogueStartCode;
+    public int StageStartDialogueEndCode => stageStartDialogueEndCode;
 
     /// <summary>칸을 보드 좌표로 바꾼다.</summary>
     public BoardSlot GetSlot(TutorialCell cell)
